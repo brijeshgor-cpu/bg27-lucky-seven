@@ -314,7 +314,7 @@ const ACT={
 const cname=c=>c.t==="n"?`a ${c.v}`:c.t==="m"?`+${c.v}`:c.t==="x"?"×2":c.t==="neg"?`−${c.v}`:c.t==="h"?"÷2":ACT[c.k].n;
 
 let G=null,uid=0,wait=null;
-function rnd(n){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}
+function rnd(n){const a=new Uint32Array(1),lim=4294967296-4294967296%n;do crypto.getRandomValues(a);while(a[0]>=lim);return a[0]%n}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 function newDeck(){const d=[{t:"n",v:0}];for(let n=1;n<=12;n++)for(let k=0;k<n;k++)d.push({t:"n",v:n});
  [2,4,6,8,10].forEach(v=>d.push({t:"m",v}));d.push({t:"x"});
@@ -339,6 +339,11 @@ function scoreCards(nums,mods){let s=nums.reduce((a,c)=>a+c.v,0);
  s+=mods.reduce((a,c)=>a+(c.t==="m"?c.v:c.t==="neg"?-c.v:0),0);if(nums.length>=7)s+=15;return Math.max(0,s)}
 const pts=p=>p.st==="bust"?0:scoreCards(p.nums,p.mods);
 const pool=()=>G.deck.length?G.deck:G.discard;
+/* what a computer player can know: the full deck list minus cards face up on the table right now */
+const COPIES=v=>v===0?1:v;
+function seen(){const m={};let n=0;G.ps.forEach(q=>[...q.nums,...q.mods,...q.acts,q.life,q.bust].forEach(c=>{if(!c)return;n++;if(c.t==="n")m[c.v]=(m[c.v]||0)+1}));return{m,n}}
+function guessP(p){if(p.life)return 0;const {m,n}=seen(),left=102-n;if(left<=0)return 0;let d=0;new Set(p.nums.map(c=>c.v)).forEach(v=>d+=Math.max(0,COPIES(v)-(m[v]||0)));return d/left}
+function guessAvg(p){const {m}=seen(),h=new Set(p.nums.map(c=>c.v));let s=0,k=0;for(let v=0;v<=12;v++){if(h.has(v))continue;const c=Math.max(0,COPIES(v)-(m[v]||0));s+=v*c;k+=c}return k?s/k:6}
 function bustP(p){if(p.life)return 0;const d=pool();if(!d.length)return 0;const h=new Set(p.nums.map(c=>c.v));return d.filter(c=>c.t==="n"&&h.has(c.v)).length/d.length}
 async function draw(){
  if(!G.deck.length){const n=G.discard.length;G.deck=shuffle(G.discard);G.discard=[];render();
@@ -485,9 +490,9 @@ function botTarget(p,opts,k){
  const o=opts.filter(q=>q!==p);
  if(k==="life")return [...opts].sort((a,b)=>a.total-b.total)[0];
  if(!o.length)return p;
- if(k==="freeze"){if(opts.includes(p)&&pts(p)>=18&&bustP(p)>.28)return p;return o.sort((a,b)=>(b.total+pts(b)*1.5)-(a.total+pts(a)*1.5))[0]}
+ if(k==="freeze"){if(opts.includes(p)&&pts(p)>=18&&guessP(p)>.28)return p;return o.sort((a,b)=>(b.total+pts(b)*1.5)-(a.total+pts(a)*1.5))[0]}
  if(k==="neg"||k==="h"||k==="wipe")return o.sort((a,b)=>pts(b)*threat(b)-pts(a)*threat(a))[0];
- return o.sort((a,b)=>(bustP(b)*(pts(b)+10)+b.total/40)-(bustP(a)*(pts(a)+10)+a.total/40))[0]}
+ return o.sort((a,b)=>(guessP(b)*(pts(b)+10)+b.total/40)-(guessP(a)*(pts(a)+10)+a.total/40))[0]}
 const without=(p,c)=>Object.assign({},p,{nums:p.nums.filter(x=>x!==c),mods:p.mods.filter(x=>x!==c)});
 function botSteal(p,vict){let best=null,bv=0;
  vict.forEach(q=>cardsOf(q).forEach(c=>{const v=(sim(p,c)-pts(p))+(pts(q)-sim(q,null,c))*threat(q)*.8;if(v>bv){bv=v;best={q,c}}}));return best}
@@ -495,8 +500,7 @@ function botSwap(p,vict){let best=null,bv=0;
  cardsOf(p).forEach(m=>vict.forEach(q=>cardsOf(q).forEach(c=>{const v=(sim(without(p,m),c)-pts(p))+(pts(q)-sim(without(q,c),m))*threat(q)*.8;if(v>bv){bv=v;best={m,q,c}}})));return best}
 function botHit(p){
  const s=pts(p);if(s===0||p.life)return true;
- const pb=bustP(p),h=new Set(p.nums.map(c=>c.v)),safe=pool().filter(c=>c.t==="n"&&!h.has(c.v));
- const avg=safe.length?safe.reduce((a,c)=>a+c.v,0)/safe.length:6;
+ const pb=guessP(p),avg=guessAvg(p);
  let gain=(1-pb)*avg*(p.mods.some(c=>c.t==="x")?2:1);if(p.nums.length===6)gain+=(1-pb)*15;
  const best=Math.max(...G.ps.filter(q=>q!==p).map(q=>q.total));
  if(p.total+s>=G.target&&p.total+s>best+5)return false;
@@ -628,12 +632,12 @@ function start(sv){
  G={target:CFG.target,round:1,dealer:rnd(4),deck:newDeck(),discard:[],ev:[],
   ps:SEATS.map((s,i)=>({i,me:i===0,name:i===0?(CFG.name||"You"):s.name,col:s.col,total:0,risk:[1,.8,1.05,1.3][i],nums:[],mods:[],acts:[],life:null,bust:null,st:"in"}))};
  if(sv){G.round=sv.round;G.dealer=sv.dealer;G.target=sv.target||200;sv.totals.forEach((t,i)=>G.ps[i].total=t);
-  if(Array.isArray(sv.deck)&&Array.isArray(sv.used)&&sv.deck.length+sv.used.length===102){const mk=c=>Object.assign({},c,{id:++uid});G.deck=sv.deck.map(mk);G.discard=sv.used.map(mk)}}
+  if(Array.isArray(sv.deck)&&Array.isArray(sv.used)&&sv.deck.length+sv.used.length===102){const mk=c=>Object.assign({},c,{id:++uid});G.deck=shuffle(sv.deck.map(mk));G.discard=sv.used.map(mk)}}
  hideMenu();round();
 }
 
 let SNAP={};
-function snap(){SNAP=G&&!G.done?{round:G.round,dealer:G.dealer,target:G.target,totals:G.ps.map(p=>p.total),deck:G.deck.map(({id,...c})=>c),used:G.discard.map(({id,...c})=>c)}:{};store.set("save2",SNAP)}
+function snap(){SNAP=G&&!G.done?{round:G.round,dealer:G.dealer,target:G.target,totals:G.ps.map(p=>p.total),deck:shuffle(G.deck.map(({id,...c})=>c)),used:G.discard.map(({id,...c})=>c)}:{};store.set("save2",SNAP)}
 window.claude?.hot?.snapshot?.(()=>SNAP);
 
 /* main menu */
