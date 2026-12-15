@@ -406,7 +406,7 @@ async function fly(c,from){
   const D=Math.max(420,560*CFG.spd),P="perspective(900px) ";
   if(from){const s=from.width/b.width,dx=from.left-b.left,dy=from.top-b.top;
    const fc=el.cloneNode(true);fc.classList.remove("arrive");pos(fc);
-   try{await fc.animate([{transform:`${P}translate(${dx}px,${dy}px) scale(${s})`},{transform:`${P}translate(${dx*.5}px,${dy*.5-40}px) scale(${(s+1)/2*1.15})`},{transform:`${P}none`}],{duration:D*1.2,easing:"cubic-bezier(.3,.7,.3,1)",fill:"forwards"}).finished}catch(e){}
+   try{await fc.animate([{transform:`${P}translate(${dx}px,${dy}px) scale(${s})`},{transform:`${P}translate(${dx*.5}px,${dy*.5-40}px) scale(${(s+1)/2*1.15})`},{transform:`${P}translate(0,0) scale(1)`}],{duration:D*1.2,easing:"cubic-bezier(.3,.7,.3,1)",fill:"forwards"}).finished}catch(e){}
    fc.remove();
   } else {
    const a=$("#pile").getBoundingClientRect(),s=a.width/b.width,dx=a.left-b.left,dy=a.top-b.top,mx=dx*.45,my=dy*.45-Math.min(60,Math.abs(dy)*.25),ms=(s+1)/2*1.12;
@@ -414,7 +414,7 @@ async function fly(c,from){
    try{await bk.animate([{transform:`${P}translate(${dx}px,${dy}px) scale(${s})`},{transform:`${P}translate(${mx}px,${my}px) scale(${ms}) rotateY(90deg)`}],{duration:D*.45,easing:"cubic-bezier(.45,0,.8,.6)",fill:"forwards"}).finished}catch(e){}
    bk.remove();
    const fc=el.cloneNode(true);fc.classList.remove("arrive");pos(fc);
-   try{await fc.animate([{transform:`${P}translate(${mx}px,${my}px) scale(${ms}) rotateY(-90deg)`},{transform:`${P}translate(0,0) scale(1.06)`,offset:.8},{transform:`${P}none`}],{duration:D*.55,easing:"cubic-bezier(.2,.6,.35,1)",fill:"forwards"}).finished}catch(e){}
+   try{await fc.animate([{transform:`${P}translate(${mx}px,${my}px) scale(${ms}) rotateY(-90deg)`},{transform:`${P}translate(0,0) scale(1.06)`,offset:.8},{transform:`${P}translate(0,0) scale(1)`}],{duration:D*.55,easing:"cubic-bezier(.2,.6,.35,1)",fill:"forwards"}).finished}catch(e){}
    fc.remove();
   }
  }
@@ -589,10 +589,9 @@ function act(hit){if(!wait||(G.forced&&!hit)||PAUSED)return;const w=wait;wait=nu
 async function round(){try{await playRound()}catch(e){if(e!==CANCEL)throw e}}
 async function playRound(){
  G.ps.forEach(p=>Object.assign(p,{nums:[],mods:[],acts:[],life:null,bust:null,st:"in"}));
- G.deck=newDeck();G.discard=[];
  G.over=false;G.turn=null;G.forced=null;G.ev=[];snap();render();
  const n=4,order=Array.from({length:n},(_,i)=>G.ps[(G.dealer+1+i)%n]);
- ev(`Round ${G.round}: freshly shuffled deck, dealing one card each.`);await sleep(1000);
+ ev(G.round===1&&G.deck.length===102?`Round 1: a new deck of 102 cards, shuffled. Dealing one card each.`:`Round ${G.round}: ${G.deck.length} cards left in the pile. Dealing one card each.`);await sleep(1000);
  G.dealing=true;for(const p of order){if(p.st!=="in"||G.over)continue;G.turn=p;await give(p,await draw())}G.dealing=false;
  let i=0;
  while(!G.over&&active().length){
@@ -605,6 +604,7 @@ async function playRound(){
  }
  G.turn=null;render();await sleep(800);
  const res=G.ps.map(p=>({p,g:pts(p),st:p.st}));res.forEach(r=>r.p.total+=r.g);
+ G.ps.forEach(p=>{toDiscard(...p.nums,...p.mods,p.life,p.bust,...p.acts);Object.assign(p,{nums:[],mods:[],acts:[],life:null,bust:null})});
  summary(res);
 }
 
@@ -621,14 +621,15 @@ function summary(res){
 
 function start(sv){
  RUN++;wait=null;setPaused(false);closeModal();
- G={target:CFG.target,round:1,dealer:rnd(4),deck:[],discard:[],ev:[],
+ G={target:CFG.target,round:1,dealer:rnd(4),deck:newDeck(),discard:[],ev:[],
   ps:SEATS.map((s,i)=>({i,me:i===0,name:i===0?(CFG.name||"You"):s.name,col:s.col,total:0,risk:[1,.8,1.05,1.3][i],nums:[],mods:[],acts:[],life:null,bust:null,st:"in"}))};
- if(sv){G.round=sv.round;G.dealer=sv.dealer;G.target=sv.target||200;sv.totals.forEach((t,i)=>G.ps[i].total=t)}
+ if(sv){G.round=sv.round;G.dealer=sv.dealer;G.target=sv.target||200;sv.totals.forEach((t,i)=>G.ps[i].total=t);
+  if(Array.isArray(sv.deck)&&Array.isArray(sv.used)&&sv.deck.length+sv.used.length===102){const mk=c=>Object.assign({},c,{id:++uid});G.deck=sv.deck.map(mk);G.discard=sv.used.map(mk)}}
  hideMenu();round();
 }
 
 let SNAP={};
-function snap(){SNAP=G&&!G.done?{round:G.round,dealer:G.dealer,target:G.target,totals:G.ps.map(p=>p.total)}:{};store.set("save2",SNAP)}
+function snap(){SNAP=G&&!G.done?{round:G.round,dealer:G.dealer,target:G.target,totals:G.ps.map(p=>p.total),deck:G.deck.map(({id,...c})=>c),used:G.discard.map(({id,...c})=>c)}:{};store.set("save2",SNAP)}
 window.claude?.hot?.snapshot?.(()=>SNAP);
 
 /* main menu */
@@ -690,7 +691,8 @@ function rulesHTML(){return `
  <div class="row7">${[{t:"n",v:3},{t:"n",v:6},{t:"n",v:9},{t:"n",v:11},{t:"x"},{t:"m",v:4},{t:"neg",v:2}].map(C).join("")}</div>
  <p>Example: (3 + 6 + 9 + 11) × 2 + 4 − 2 = <b>60</b> points.</p>
  <h3>Shuffling</h3>
- <p>Every round starts with all 102 cards freshly shuffled. If the pile runs out mid-round, the used cards are shuffled back in.</p>
+ <p>The game starts with all 102 cards shuffled. The pile carries on from round to round: cards that have been played (banked, bust or thrown away) go to a used pile and don't come back until every card in the draw pile has been drawn. Then the used cards are shuffled into a fresh pile. Cards in players' hands at that moment stay where they are.</p>
+ <p>So the further through the pile you are, the more you can work out what's left. The bust chance under your buttons counts only the cards still in the pile.</p>
  <h3>Keys</h3><p>D to draw, B to bank.</p>`}
 function cardsHTML(){
  const it=(c,t,d,n)=>`<div class="gi">${C(c)}<div><b>${t}</b>${n?`<span class="pill">${n}</span>`:""}<p>${d}</p></div></div>`;

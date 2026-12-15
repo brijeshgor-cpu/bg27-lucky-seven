@@ -8,7 +8,7 @@ Play it by opening `index.html` in a browser. It's a single page with its own fo
 - **Draw card** to take another card, or **Bank** to keep this round's points and sit out the rest of the round.
 - Draw a number you already have and you **bust**: 0 points for the round.
 - Seven different numbers is a **Lucky Seven**: +15 and the round ends for everyone.
-- Every round starts with all 102 cards freshly shuffled.
+- The pile carries on between rounds. Played cards go to a used pile and only come back, shuffled, once every card in the draw pile has been drawn.
 
 ## The deck (102 cards)
 | Cards | Count | Effect |
