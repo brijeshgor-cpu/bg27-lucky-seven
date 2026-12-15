@@ -14,3 +14,8 @@ Play it by opening `index.html` in a browser. It's one self-contained file (it l
 ## Make it live with GitHub Pages
 Settings → Pages → Deploy from a branch → `main` / `/ (root)`. The game is then at
 `https://brijeshgor-cpu.github.io/bg27-lucky-seven/` (Pages on a private repo needs a paid plan; otherwise make the repo public).
+
+## Add to your phone's home screen
+- **iPhone (Safari):** open the game, tap Share, then **Add to Home Screen**.
+- **Android (Chrome):** open the game, tap ⋮, then **Add to Home screen** (or **Install app**).
+It opens full screen with the Lucky Seven icon.

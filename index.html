@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BG27 Lucky Seven</title>
 <meta name="claude:search" content="BG27 Lucky Seven is a push-your-luck card game: you against three computer players. Draw numbered cards from one pile, bank your points before you draw a duplicate, play Freeze, Draw Three and Lifeline cards, and chase seven different numbers for a confetti bonus on the way to 200. Clean, minimal, colourful one-screen card table with big cards.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lucky Seven">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#2f45ff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -22,7 +30,7 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 #app{height:100%;max-width:760px;margin:0 auto;display:grid;grid-template-rows:auto auto auto minmax(0,1fr);gap:8px;
- padding:10px max(12px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-bottom));overflow:auto}
+ padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-bottom));overflow:auto}
 header{display:flex;align-items:center;gap:6px}
 .logo{display:flex;align-items:center;gap:8px;margin-right:auto;overflow:hidden}
 .logo h1{font:800 clamp(18px,3.4vw,24px)/1 Unbounded,sans-serif;margin:0;letter-spacing:-.02em;white-space:nowrap}
