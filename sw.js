@@ -1,5 +1,5 @@
 // Offline support: keep the game's files on the device and refresh them in the background.
-const CACHE = "lucky7-v4";
+const CACHE = "lucky7-v5";
 const FILES = ["./", "index.html", "manifest.webmanifest", "apple-touch-icon.png",
   "icons/icon-192.png", "icons/icon-512.png", "icons/favicon-32.png", "fonts/inter.woff2", "fonts/unbounded.woff2",
   "shots/turn.webp", "shots/bust.webp", "shots/seven.webp", "shots/forced.webp", "shots/pick.webp", "shots/steal.webp"];

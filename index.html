@@ -94,6 +94,17 @@ header{display:flex;align-items:center;gap:6px}
  box-shadow:inset 0 0 0 calc(var(--cw)*.06) #fff,inset 0 0 0 calc(var(--cw)*.09) #ff4f8b,0 6px 14px -6px rgba(20,21,43,.5)}
 .back span{position:absolute;width:34%;aspect-ratio:1;transform:rotate(45deg);border-radius:calc(var(--cw)*.05);
  background:conic-gradient(#ff4f8b 0 25%,#ffd23f 0 50%,#12b886 0 75%,#3fa7f5 0);box-shadow:0 0 0 calc(var(--cw)*.035) #fff}
+@keyframes bustshake{0%,100%{transform:none}10%{transform:translate(-11px,3px) rotate(-1.2deg)}20%{transform:translate(10px,-3px) rotate(1.2deg)}30%{transform:translate(-9px,2px) rotate(-.8deg)}40%{transform:translate(8px,-2px) rotate(.8deg)}50%{transform:translate(-6px,1px)}60%{transform:translate(5px,0)}75%{transform:translate(-3px,0)}88%{transform:translate(1px,0)}}
+.bustfx{animation:bustshake .7s cubic-bezier(.36,.07,.19,.97)}
+.p.busting{background:#ffe0e3!important;transition:background .2s}
+:root[data-theme=dark] .p.busting{background:#4a1820!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .p.busting{background:#4a1820!important}}
+.busting .card{animation:jolt .6s ease-out both}
+.busting .card:nth-child(2n){animation-name:jolt2}.busting .card:nth-child(3n){animation-delay:.05s}
+@keyframes jolt{25%{transform:translateY(-12px) rotate(-9deg)}55%{transform:translateY(4px) rotate(6deg)}80%{transform:translateY(-2px) rotate(-2deg)}}
+@keyframes jolt2{25%{transform:translateY(-9px) rotate(8deg)}55%{transform:translateY(3px) rotate(-7deg)}80%{transform:translateY(-1px) rotate(2deg)}}
+.redflash{position:fixed;inset:0;pointer-events:none;z-index:58;box-shadow:inset 0 0 140px 50px rgba(255,77,94,.6);background:rgba(255,77,94,.12);animation:rf .9s ease-out forwards}
+@keyframes rf{from{opacity:1}to{opacity:0}}
 @keyframes shake{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
 /* table strip */
 .tbl{background:var(--table);color:#fff;border-radius:18px;padding:10px 14px;display:flex;align-items:center;gap:14px;position:relative;overflow:hidden;min-height:92px}
@@ -133,7 +144,7 @@ header{display:flex;align-items:center;gap:6px}
 .hint{font-size:13px;color:var(--mute);margin-top:6px;text-align:center;min-height:18px}
 .hint b{color:var(--ink)}
 @media(max-width:520px){#app .ib .tx{display:none}#app .ib{padding:0}.opp{grid-template-columns:84px minmax(0,1fr) 56px;gap:8px}.logo .chip{display:none}}
-@media(prefers-reduced-motion:reduce){.card.bad,.zap,.think i,.fan .card{animation:none}.p,.bar i,.call{transition:none}}
+@media(prefers-reduced-motion:reduce){.bustfx,.busting .card,.redflash,.card.bad,.zap,.think i,.fan .card{animation:none}.p,.bar i,.call{transition:none}}
 /* menu */
 .menu{position:fixed;inset:0;z-index:30;background:var(--table);color:#fff;display:none;overflow:auto;
  background-image:radial-gradient(circle at 15% 0%,rgba(255,255,255,.18),transparent 40%),radial-gradient(circle at 100% 100%,rgba(255,79,139,.35),transparent 45%)}
@@ -410,6 +421,12 @@ async function fly(c,from){
  el?.classList.remove("arrive");if(G.arr===c.id)G.arr=null;
  if(r!==RUN)throw CANCEL;
 }
+function bustFx(p){
+ const seat=document.querySelector(`[data-pi="${p.i}"]`),tgt=p.me?$("#app"):seat;if(!tgt)return;
+ [tgt,seat].forEach(e=>e&&e.classList.remove("bustfx","busting"));void tgt.offsetWidth;
+ tgt.classList.add("bustfx");seat?.classList.add("busting");
+ if(p.me){const f=document.createElement("div");f.className="redflash";document.body.append(f);setTimeout(()=>f.remove(),950);try{navigator.vibrate?.([90,50,140])}catch(e){}}
+ setTimeout(()=>{tgt.classList.remove("bustfx");seat?.classList.remove("busting")},950)}
 function flash(p){document.querySelector(`[data-pi="${p.i}"]`)?.classList.add("zap")}
 async function callout(html,col,txt,icon){
  const c=$("#call");c.style.setProperty("--cc",col);c.style.setProperty("--ct",txt);c.innerHTML=(icon||"")+`<div>${html}</div>`;c.classList.add("on");
@@ -489,7 +506,7 @@ async function addCard(p,c,from,how="drew"){
   if(dup&&p.life){p.acts.push(c);await fly(c,from);ev(`${nm(p)} ${how} another ${c.v}, but the Lifeline saves ${vb(p,"you","them")}.`);
    await callout(`Saved by the Lifeline<small>${nm(p)} ${how} a second ${c.v}: both thrown away</small>`,ACT.life.c,"#fff",ACT.life.svg);
    p.acts=p.acts.filter(x=>x!==c);toDiscard(c,p.life);p.life=null;render();return}
-  if(dup){p.bust=c;p.st="bust";await fly(c,from);render();flash(p);ev(`${nm(p)} ${how} another ${c.v}: <b>bust</b>.`);
+  if(dup){p.bust=c;p.st="bust";await fly(c,from);render();bustFx(p);ev(`${nm(p)} ${how} another ${c.v}: <b>bust</b>.`);
    await callout(`${p.me?"You bust":esc(p.name)+" busts"}<small>a second ${c.v}: 0 points this round</small>`,"#ff4d5e","#fff");return}
   p.nums.push(c);await fly(c,from);
   if(p.nums.length===7){p.st="seven";G.over=true;render();ev(`${nm(p)} got seven different numbers: <b>Lucky Seven, +15</b>!`);await celebrate(p);return}
