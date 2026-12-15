@@ -1,0 +1,16 @@
+# BG27 Lucky Seven
+
+A push-your-luck card game: you against three computer players (Nova, Pip and Juno). First to 200 points wins.
+
+Play it by opening `index.html` in a browser. It's one self-contained file (it loads Google Fonts only).
+
+## Rules in brief
+- **Draw card** to take another card, or **Bank** to keep this round's points and sit out the rest of the round.
+- Draw a number you already have and you **bust**: 0 points for the round.
+- Seven different numbers is a **Lucky Seven**: +15 and the round ends for everyone.
+- Deck (94 cards): numbers 0–12 (as many of each as its value, one 0), +2/+4/+6/+8/+10, ×2, and 3 each of
+  **Freeze** (a player banks and is out), **Draw Three** (a player must draw three) and **Lifeline** (cancels one duplicate).
+
+## Make it live with GitHub Pages
+Settings → Pages → Deploy from a branch → `main` / `/ (root)`. The game is then at
+`https://brijeshgor-cpu.github.io/bg27-lucky-seven/` (Pages on a private repo needs a paid plan; otherwise make the repo public).
