@@ -161,7 +161,6 @@ header{display:flex;align-items:center;gap:6px}
 .mbtn{min-height:58px;border:0;border-radius:16px;font:800 18px/1 Unbounded,sans-serif;background:var(--sun);color:#14152b;width:100%}
 .mbtn.alt{background:rgba(255,255,255,.16);color:#fff;font-size:15px;min-height:50px}
 .mbtn small{display:block;font:500 12px Inter,sans-serif;margin-top:5px;opacity:.75}
-.mset{display:grid;gap:8px;background:rgba(0,0,0,.14);border-radius:16px;padding:10px 14px;margin-top:4px}
 .mrow{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:600}
 .mrow .seg{background:rgba(255,255,255,.14)}
 .mrow .seg button{color:rgba(255,255,255,.85)}
@@ -192,6 +191,9 @@ header{display:flex;align-items:center;gap:6px}
 .box{background:var(--bg);color:var(--ink);border-radius:22px;padding:20px;width:min(480px,100%);max-height:100%;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .box h2{font:800 20px/1.15 Unbounded,sans-serif;margin:0 0 6px}
 .box p{margin:6px 0;color:var(--mute)}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;font-weight:600}
+.srow input[type=checkbox]{width:24px;height:24px;accent-color:var(--table)}
+.box .seg{background:var(--seat)}.box .seg button{color:var(--mute);min-height:40px}.box .seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .pb{min-height:48px;border:0;border-radius:14px;background:var(--table);color:#fff;font:800 14px Unbounded,sans-serif;padding:0 20px}
 .sb{min-height:44px;border:0;border-radius:12px;background:var(--seat);font-weight:600;padding:0 14px}
 .foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:16px}
@@ -234,6 +236,7 @@ header{display:flex;align-items:center;gap:6px}
   <div class="logo"><span class="chip">BG27</span><h1>Lucky Seven</h1></div>
   <button class="ib" data-open="rules" aria-label="Rules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6zM12 6v14.5"/></svg><span class="tx">Rules</span></button>
   <button class="ib" data-open="cards" aria-label="Card guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="10" height="14" rx="2" transform="rotate(-10 8 13)"/><rect x="11" y="4" width="10" height="14" rx="2"/></svg><span class="tx">Cards</span></button>
+  <button class="ib" data-set aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
  </header>
  <section class="opps" id="opps" aria-label="Computer players"></section>
  <section class="tbl" aria-label="Draw pile">
@@ -249,6 +252,7 @@ header{display:flex;align-items:center;gap:6px}
   <div class="mtop">
    <button class="ib" data-open="rules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6zM12 6v14.5"/></svg>Rules</button>
    <button class="ib" data-open="cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="10" height="14" rx="2" transform="rotate(-10 8 13)"/><rect x="11" y="4" width="10" height="14" rx="2"/></svg>Card guide</button>
+   <button class="ib" data-set aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </div>
   <div class="mmain">
    <div class="fan" id="fan"></div>
@@ -257,11 +261,6 @@ header{display:flex;align-items:center;gap:6px}
     <label for="mName">Your name</label>
     <input id="mName" type="text" maxlength="12" autocomplete="nickname" placeholder="Enter your name">
     <div id="mBtns"></div>
-   </div>
-   <div class="mset">
-    <div class="mrow"><span>Computer speed</span><div class="seg" id="sSpd"></div></div>
-    <div class="mrow"><span>Play to</span><div class="seg" id="sTg"></div></div>
-    <div class="mrow"><label for="sOdds">Show bust chance</label><input type="checkbox" id="sOdds"></div>
    </div>
   </div>
  </div>
@@ -326,7 +325,13 @@ function scoreCards(nums,mods){let s=nums.reduce((a,c)=>a+c.v,0);
 const pts=p=>p.st==="bust"?0:scoreCards(p.nums,p.mods);
 const pool=()=>G.deck.length?G.deck:G.discard;
 function bustP(p){if(p.life)return 0;const d=pool();if(!d.length)return 0;const h=new Set(p.nums.map(c=>c.v));return d.filter(c=>c.t==="n"&&h.has(c.v)).length/d.length}
-function draw(){if(!G.deck.length){G.deck=shuffle(G.discard);G.discard=[];ev("Draw pile empty: used cards shuffled back in.")}return G.deck.pop()}
+async function draw(){
+ if(!G.deck.length){const n=G.discard.length;G.deck=shuffle(G.discard);G.discard=[];render();
+  if(!RM)$("#pile").animate([{transform:"none"},{transform:"rotate(-12deg) translateX(-6px)"},{transform:"rotate(10deg) translateX(6px)"},{transform:"rotate(-6deg)"},{transform:"none"}],{duration:900});
+  ev(`Draw pile used up: ${n} used cards shuffled into a fresh pile.`);
+  await callout(`Fresh pile shuffled<small>all cards drawn: ${n} used cards shuffled back in</small>`,"#14152b","#ffd23f",SHUF_SVG)}
+ return G.deck.pop()}
+const SHUF_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>';
 const toDiscard=(...cs)=>G.discard.push(...cs.filter(Boolean));
 const cardsOf=q=>[...q.nums,...q.mods];
 const nm=p=>p.me?"You":esc(p.name);
@@ -555,7 +560,7 @@ async function play(p,c){
  const pend=[],keep=G.turn;G.turn=t;render();
  for(let i=0;i<3&&t.st==="in"&&!G.over;i++){
   if(t.me){G.forced=`card ${i+1} of 3`;await human();G.forced=null}
-  await give(t,draw(),pend)}
+  await give(t,await draw(),pend)}
  for(const x of pend){if(t.st==="in"&&!G.over)await play(t,x);else{done(t,x);toDiscard(x)}}
  G.turn=keep;render();
 }
@@ -571,14 +576,14 @@ async function playRound(){
  G.over=false;G.turn=null;G.forced=null;G.ev=[];snap();render();
  const n=4,order=Array.from({length:n},(_,i)=>G.ps[(G.dealer+1+i)%n]);
  ev(`Round ${G.round}: freshly shuffled deck, dealing one card each.`);await sleep(1000);
- G.dealing=true;for(const p of order){if(p.st!=="in"||G.over)continue;G.turn=p;await give(p,draw())}G.dealing=false;
+ G.dealing=true;for(const p of order){if(p.st!=="in"||G.over)continue;G.turn=p;await give(p,await draw())}G.dealing=false;
  let i=0;
  while(!G.over&&active().length){
   const p=order[i++%n];if(p.st!=="in")continue;
   G.turn=p;let hit;
   if(p.me){ev(`Draw a card, or bank ${pts(p)} points.`);hit=await human()}
   else{G.thinking=true;render();await sleep(1300);G.thinking=false;hit=botHit(p)}
-  if(hit)await give(p,draw());
+  if(hit)await give(p,await draw());
   else{p.st="stayed";ev(`${nm(p)} banked ${pts(p)} points.`);render();flash(p);await sleep(1100)}
  }
  G.turn=null;render();await sleep(800);
@@ -589,9 +594,9 @@ async function playRound(){
 function summary(res){
  const top=Math.max(...G.ps.map(p=>p.total)),lead=G.ps.filter(p=>p.total===top),fin=top>=G.target&&lead.length===1;
  const why={stayed:"banked",frozen:"frozen",bust:"bust",seven:"Lucky Seven",in:"still in"};
- const rows=[...res].sort((a,b)=>b.p.total-a.p.total).map(({p,g,st})=>`<div class="r" style="--pc:${p.col}"><div><b>${p.me?"You":esc(p.name)}</b> <small>${why[st]}</small><div class="w"><i style="width:${Math.min(100,p.total/G.target*100)}%"></i></div></div><div class="g">+${g}</div><div class="num">${p.total}</div></div>`).join("");
+ const rows=[...res].sort((a,b)=>b.p.total-a.p.total).map(({p,g,st})=>`<div class="r" style="--pc:${p.col}"><div><b>${esc(p.name)}</b> <small>${why[st]}</small><div class="w"><i style="width:${Math.min(100,p.total/G.target*100)}%"></i></div></div><div class="g">+${g}</div><div class="num">${p.total}</div></div>`).join("");
  if(fin){const w=lead[0];G.done=true;snap();if(w.me)confetti();
-  modal(`<h2>Game over</h2><div class="win">${w.me?"You win!":esc(w.name)+" wins"}</div><p>${w.total} points after ${G.round} rounds.</p><div class="res">${rows}</div><div class="foot"><button class="sb" id="mM">Main menu</button><button class="pb" id="mA">Play again</button></div>`);
+  modal(`<h2>Game over</h2><div class="win">${w.me?"You win, "+esc(w.name)+"!":esc(w.name)+" wins"}</div><p>${w.total} points after ${G.round} rounds.</p><div class="res">${rows}</div><div class="foot"><button class="sb" id="mM">Main menu</button><button class="pb" id="mA">Play again</button></div>`);
   $("#mA").onclick=()=>{closeModal();start()};$("#mM").onclick=()=>{closeModal();showMenu()};ev(`${w.me?"You win":esc(w.name)+" wins"} with ${w.total}.`)}
  else{modal(`<h2>Round ${G.round} scores</h2>${top>=G.target?`<p>Tie at the top on ${top}: one more round.</p>`:`<p>First to ${G.target} wins.</p>`}<div class="res">${rows}</div><div class="foot"><span></span><button class="pb" id="mN">Next round</button></div>`);
   $("#mN").onclick=()=>{closeModal();G.round++;G.dealer=(G.dealer+1)%4;round()}}
@@ -615,20 +620,32 @@ const segHTML=(opts,v)=>opts.map(([val,l])=>`<button data-v="${val}" class="${va
 function showMenu(){
  if(G&&!G.done)setPaused(true);
  const live=G&&!G.done,sv=store.get("save2",{}),saved=!live&&sv&&sv.totals;
- const info=live?`Round ${G.round} · ${G.ps.map(p=>`${p.me?"You":p.name} ${p.total}`).join(" · ")}`:saved?`Round ${sv.round} · ${sv.totals.map((t,i)=>`${i?SEATS[i].name:"You"} ${t}`).join(" · ")}`:"";
+ const info=live?`Round ${G.round} · ${G.ps.map(p=>`${p.name} ${p.total}`).join(" · ")}`:saved?`Round ${sv.round} · ${sv.totals.map((t,i)=>`${i?SEATS[i].name:(CFG.name||"You")} ${t}`).join(" · ")}`:"";
  $("#mBtns").innerHTML=(live||saved)?`<div style="display:grid;gap:10px"><button class="mbtn" id="mCont">Continue<small>${esc(info)}</small></button><button class="mbtn alt" id="mNew">New game</button></div>`:`<button class="mbtn" id="mNew">Play</button>`;
  $("#mNew").onclick=()=>{saveName();start()};
  if($("#mCont"))$("#mCont").onclick=()=>{saveName();if(live){G.ps[0].name=CFG.name||"You";hideMenu();setPaused(false);render()}else start(sv)};
  $("#mName").value=CFG.name;
- $("#sSpd").innerHTML=segHTML(SPDS,CFG.spd);$("#sTg").innerHTML=segHTML(TGS,CFG.target);$("#sOdds").checked=CFG.odds;
  $("#menu").classList.add("on");
 }
 function hideMenu(){$("#menu").classList.remove("on")}
 function saveName(){CFG.name=$("#mName").value.trim().slice(0,12);store.set("cfg",CFG)}
 $("#mName").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();($("#mCont")||$("#mNew")).click()}});
-$("#sSpd").onclick=e=>{const b=e.target.closest("button");if(!b)return;CFG.spd=+b.dataset.v;store.set("cfg",CFG);$("#sSpd").innerHTML=segHTML(SPDS,CFG.spd)};
-$("#sTg").onclick=e=>{const b=e.target.closest("button");if(!b)return;CFG.target=+b.dataset.v;store.set("cfg",CFG);$("#sTg").innerHTML=segHTML(TGS,CFG.target)};
-$("#sOdds").onchange=e=>{CFG.odds=e.target.checked;store.set("cfg",CFG);render()};
+const THS=[["auto","Auto"],["light","Light"],["dark","Dark"]];
+function applyTheme(){const t=CFG.theme||"auto";if(t==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.dataset.theme=t}
+applyTheme();
+function settings(){
+ if($("#ov").classList.contains("on"))return;
+ const inGame=G&&!G.done&&!$("#menu").classList.contains("on");if(inGame)setPaused(true);
+ const row=(l,id,o,v)=>`<div class="srow"><span>${l}</span><div class="seg" id="${id}">${segHTML(o,v)}</div></div>`;
+ modal(`<h2>Settings</h2>${row("Theme","sTh",THS,CFG.theme||"auto")}${row("Computer speed","sSpd",SPDS,CFG.spd)}${row("Play to","sTg",TGS,CFG.target)}
+  <div class="srow"><label for="sOdds">Show bust chance</label><input type="checkbox" id="sOdds" ${CFG.odds?"checked":""}></div>
+  <p style="font-size:13px">"Play to" applies to new games${G&&!G.done?` (this game is to ${G.target})`:""}.</p>
+  <div class="foot"><span></span><button class="pb" id="sOk">Done</button></div>`);
+ const bind=(id,o,f)=>{$("#"+id).onclick=e=>{const b=e.target.closest("button");if(!b)return;f(b.dataset.v);store.set("cfg",CFG);$("#"+id).innerHTML=segHTML(o,b.dataset.v)}};
+ bind("sTh",THS,v=>{CFG.theme=v;applyTheme()});bind("sSpd",SPDS,v=>CFG.spd=+v);bind("sTg",TGS,v=>CFG.target=+v);
+ $("#sOdds").onchange=e=>{CFG.odds=e.target.checked;store.set("cfg",CFG);render()};
+ $("#sOk").onclick=()=>{closeModal();if(inGame)setPaused(false)}}
+document.querySelectorAll("[data-set]").forEach(b=>b.onclick=settings);
 $("#fan").innerHTML='<div class="card back"><span></span></div>'+cardHTML({t:"n",v:7,id:-2})+cardHTML({t:"m",v:10,id:-1});
 $("#hMenu").onclick=showMenu;
 
