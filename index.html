@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BG27 Lucky Seven</title>
-<meta name="claude:search" content="BG27 Lucky Seven is a push-your-luck card game: you against three computer players. Draw numbered cards from one pile, bank your points before you draw a duplicate, play Freeze, Draw Three and Lifeline cards, and chase seven different numbers for a confetti bonus on the way to 200. Clean, minimal, colourful one-screen card table with big cards.">
+<meta name="claude:search" content="BG27 Lucky Seven is a push-your-luck card game: you against three computer players. Draw numbered cards, bank your points before you draw a duplicate, hit rivals with minus cards, Steal, Swap, Discard, Freeze and Draw Three, and chase seven different numbers for a confetti bonus on the way to 200. Main menu, illustrated rules and card guide, colourful one-screen card table.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -35,15 +35,16 @@ header{display:flex;align-items:center;gap:6px}
 .logo{display:flex;align-items:center;gap:8px;margin-right:auto;overflow:hidden}
 .logo h1{font:800 clamp(18px,3.4vw,24px)/1 Unbounded,sans-serif;margin:0;letter-spacing:-.02em;white-space:nowrap}
 .chip{background:var(--table);color:#fff;font:800 10px/1 Unbounded,sans-serif;padding:5px 6px;border-radius:7px}
-.hb{min-height:38px;padding:0 11px;border-radius:12px;border:0;background:var(--seat);font-weight:600;font-size:14px;display:inline-flex;align-items:center}
-.hb:hover{background:var(--line)}
+.ib{min-height:40px;min-width:40px;padding:0 10px;border-radius:12px;border:0;background:var(--seat);font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ib:hover{background:var(--line)}
+.ib svg{width:20px;height:20px;flex:none}
 /* players */
 .opps{display:grid;gap:6px}
 .p{--pc:#888;background:var(--seat);border-radius:16px;position:relative;transition:box-shadow .3s,background .3s}
 .p.turn{background:var(--bg);box-shadow:0 0 0 2.5px var(--pc),0 8px 24px -10px var(--pc)}
 .opp{display:grid;grid-template-columns:92px minmax(0,1fr) 62px;gap:10px;align-items:center;padding:8px 10px;--cw:clamp(36px,8.6vw,50px)}
 .id{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:7px;align-items:center}
-.av{width:28px;height:28px;border-radius:9px;background:var(--pc);color:#fff;display:grid;place-items:center;font:800 12px Unbounded,sans-serif;grid-row:span 2}
+.av{width:28px;height:28px;border-radius:9px;background:var(--pc);color:#fff;display:grid;place-items:center;font:800 12px Unbounded,sans-serif;grid-row:span 2;flex:none}
 .nm{font-weight:700;font-size:14px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tt{font-size:12px;color:var(--mute);line-height:1.2}
 .tt b{color:var(--ink);font-weight:700}
@@ -65,20 +66,28 @@ header{display:flex;align-items:center;gap:6px}
 @keyframes zap{30%{transform:scale(1.025)}60%{transform:scale(.99)}}
 /* cards */
 .card{--c:#fff;--t:#14152b;width:var(--cw);height:calc(var(--cw)*1.38);border-radius:calc(var(--cw)*.17);background:var(--c);color:var(--t);
- position:relative;flex:none;display:grid;place-items:center;font:800 calc(var(--cw)*.5)/1 Unbounded,sans-serif;
+ position:relative;flex:none;display:grid;place-items:center;font:800 calc(var(--cw)*.5)/1 Unbounded,sans-serif;overflow:hidden;
  box-shadow:inset 0 0 0 calc(var(--cw)*.045) rgba(255,255,255,.28),0 1px 2px rgba(0,0,0,.14),0 6px 14px -6px rgba(20,21,43,.45);will-change:transform}
-.card .ix{position:absolute;top:calc(var(--cw)*.09);left:calc(var(--cw)*.1);font-size:max(10px,calc(var(--cw)*.22));line-height:1;font-style:normal}
+.card .ix{position:absolute;top:calc(var(--cw)*.09);left:calc(var(--cw)*.1);font-size:max(10px,calc(var(--cw)*.22));line-height:1;font-style:normal;z-index:1}
 .card .ix svg{width:max(10px,calc(var(--cw)*.24));height:auto;display:block}
+.card .ce{position:relative;z-index:1;display:grid;place-items:center}
 .card .ce svg{width:calc(var(--cw)*.52);height:auto;display:block}
-.card.mod{--c:var(--bg);--t:var(--table);box-shadow:inset 0 0 0 2px var(--table),0 6px 14px -8px rgba(20,21,43,.4);font-size:calc(var(--cw)*.34)}
-.card.x2{--c:#14152b;--t:var(--sun);font-size:calc(var(--cw)*.38)}
+.card.plus{color:#fff;font-size:calc(var(--cw)*.4);text-shadow:0 1px 0 rgba(0,0,0,.15)}
+.card.plus::before{content:"";position:absolute;width:120%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.18);top:-62%;right:-55%}
+.card.plus::after{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.12);bottom:-30%;left:-30%}
+.card .sg{font-size:.7em;vertical-align:.08em;margin-right:.02em}
+.card.x2{--t:#14152b;background:linear-gradient(135deg,#fff3a6,#ffd23f 40%,#ffa41b);font-size:calc(var(--cw)*.4)}
+.card.x2::before{content:"";position:absolute;inset:calc(var(--cw)*.1);border-radius:calc(var(--cw)*.1);border:calc(var(--cw)*.03) dashed rgba(20,21,43,.35)}
+.card.neg,.card.half{background:linear-gradient(160deg,#30324f,#15162b);font-size:calc(var(--cw)*.4);box-shadow:inset 0 0 0 calc(var(--cw)*.04) var(--t),0 6px 14px -6px rgba(20,21,43,.5)}
+.card.neg{--t:#ff6b7a}.card.half{--t:#7fd8ff}
+.card.neg::after,.card.half::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16%;background:repeating-linear-gradient(135deg,var(--t) 0 calc(var(--cw)*.06),transparent calc(var(--cw)*.06) calc(var(--cw)*.12));opacity:.45}
 .card.gone{filter:grayscale(1) brightness(1.12)}
-.card.bad{box-shadow:0 0 0 3px var(--bad),0 6px 14px -6px rgba(0,0,0,.4);animation:shake .45s;z-index:2}
+.card.bad{box-shadow:0 0 0 3px var(--bad),0 6px 14px -6px rgba(0,0,0,.4);animation:shake .45s;z-index:2;overflow:visible}
+.card.bad::after{content:"×";position:absolute;top:-7px;right:-7px;width:16px;height:16px;border-radius:50%;background:var(--bad);color:#fff;font:700 12px/16px Inter,sans-serif;text-align:center}
 .card.play{outline:2px dashed var(--t);outline-offset:calc(var(--cw)*-.12)}
 .card.arrive{visibility:hidden}
-.flyer{position:fixed!important;z-index:40;margin:0!important;transform-origin:0 0;pointer-events:none;backface-visibility:hidden}
+.flyer{position:fixed!important;z-index:60;margin:0!important;transform-origin:0 0;pointer-events:none;backface-visibility:hidden}
 .card.back{--c:#14152b;background:
- radial-gradient(circle at 50% 50%,transparent 0 calc(var(--cw)*.2),transparent 0),
  repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 calc(var(--cw)*.05),transparent calc(var(--cw)*.05) calc(var(--cw)*.14)),
  repeating-linear-gradient(-45deg,rgba(255,255,255,.07) 0 calc(var(--cw)*.05),transparent calc(var(--cw)*.05) calc(var(--cw)*.14)),
  linear-gradient(160deg,#2f45ff,#14152b 75%);
@@ -123,25 +132,82 @@ header{display:flex;align-items:center;gap:6px}
 #bank{background:var(--bankbg);color:var(--bankfg)}
 .hint{font-size:13px;color:var(--mute);margin-top:6px;text-align:center;min-height:18px}
 .hint b{color:var(--ink)}
-@media(max-width:520px){.hb .tx{display:none}.opp{grid-template-columns:84px minmax(0,1fr) 56px;gap:8px}.chip{display:none}}
-@media(min-width:521px){.hb .ic{display:none}}
-@media(prefers-reduced-motion:reduce){.card.bad,.zap,.think i{animation:none}.p,.bar i,.call{transition:none}}
+@media(max-width:520px){#app .ib .tx{display:none}#app .ib{padding:0}.opp{grid-template-columns:84px minmax(0,1fr) 56px;gap:8px}.logo .chip{display:none}}
+@media(prefers-reduced-motion:reduce){.card.bad,.zap,.think i,.fan .card{animation:none}.p,.bar i,.call{transition:none}}
+/* menu */
+.menu{position:fixed;inset:0;z-index:30;background:var(--table);color:#fff;display:none;overflow:auto;
+ background-image:radial-gradient(circle at 15% 0%,rgba(255,255,255,.18),transparent 40%),radial-gradient(circle at 100% 100%,rgba(255,79,139,.35),transparent 45%)}
+.menu.on{display:block}
+.mw{min-height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 20px max(18px,env(safe-area-inset-bottom))}
+.mtop{display:flex;gap:8px;justify-content:flex-end}
+.mtop .ib{background:rgba(255,255,255,.16);color:#fff;min-height:44px;padding:0 14px}
+.mtop .ib:hover{background:rgba(255,255,255,.26)}
+.mmain{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:10px 0}
+.fan{position:relative;height:clamp(150px,28vh,220px);--cw:clamp(80px,16vh,124px)}
+.fan .card{position:absolute;left:50%;top:50%;margin:calc(var(--cw)*-.69) 0 0 calc(var(--cw)*-.5);animation:fanin .8s cubic-bezier(.2,1.2,.4,1) both;box-shadow:0 14px 30px -10px rgba(10,12,60,.6)}
+.fan .card:nth-child(1){--r:-16deg;--x:-58%;animation-delay:.05s}
+.fan .card:nth-child(2){--r:0deg;--x:0%;--y:-6%;animation-delay:.15s;z-index:1}
+.fan .card:nth-child(3){--r:16deg;--x:58%;animation-delay:.25s}
+.fan .card{transform:translate(var(--x),var(--y,0%)) rotate(var(--r))}
+.fan .card.back{box-shadow:inset 0 0 0 calc(var(--cw)*.06) #fff,inset 0 0 0 calc(var(--cw)*.09) #ff4f8b,0 14px 30px -10px rgba(10,12,60,.6)}
+@keyframes fanin{from{transform:translate(0,30%) rotate(0) scale(.7);opacity:0}}
+.mt{text-align:center}
+.mt h1{font:800 clamp(34px,9vw,48px)/1 Unbounded,sans-serif;margin:8px 0 8px;letter-spacing:-.03em}
+.mt .chip{background:var(--sun);color:#14152b;font-size:12px;padding:6px 8px}
+.mt p{margin:0;opacity:.85;font-size:16px}
+.mform{display:grid;gap:10px;margin-top:6px}
+.mform label{font-size:13px;font-weight:600;opacity:.9}
+.mform input{min-height:52px;border-radius:14px;border:0;padding:0 16px;font-size:18px;font-weight:600;background:#fff;color:#14152b}
+.mbtn{min-height:58px;border:0;border-radius:16px;font:800 18px/1 Unbounded,sans-serif;background:var(--sun);color:#14152b;width:100%}
+.mbtn.alt{background:rgba(255,255,255,.16);color:#fff;font-size:15px;min-height:50px}
+.mbtn small{display:block;font:500 12px Inter,sans-serif;margin-top:5px;opacity:.75}
+.mset{display:grid;gap:8px;background:rgba(0,0,0,.14);border-radius:16px;padding:10px 14px;margin-top:4px}
+.mrow{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:600}
+.mrow .seg{background:rgba(255,255,255,.14)}
+.mrow .seg button{color:rgba(255,255,255,.85)}
+.mrow .seg button.on{background:#fff;color:#14152b}
+.mrow input[type=checkbox]{width:24px;height:24px;accent-color:var(--sun)}
+.seg{display:flex;border-radius:12px;padding:3px}
+.seg button{border:0;background:none;border-radius:9px;min-height:36px;padding:0 11px;font-weight:600;font-size:14px}
+/* sheets: rules and card guide */
+.sheet{position:fixed;inset:0;z-index:40;background:var(--bg);display:none;overflow:auto}
+.sheet.on{display:block}
+.sh{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line)}
+.sh h2{font:800 20px/1.1 Unbounded,sans-serif;margin:0;margin-right:auto}
+.sb2{max-width:640px;margin:0 auto;padding:6px 18px max(30px,env(safe-area-inset-bottom))}
+.sb2 h3{font:800 17px/1.2 Unbounded,sans-serif;margin:26px 0 6px}
+.sb2 p,.sb2 li{font-size:15px;line-height:1.5}
+.sb2 ul{padding-left:20px;margin:6px 0}
+.shot{display:block;width:100%;max-width:400px;margin:12px auto 4px;border-radius:18px;box-shadow:0 10px 30px -12px rgba(20,21,43,.45);border:1px solid var(--line);background:var(--seat)}
+.cap{text-align:center;font-size:13px;color:var(--mute);margin:0 0 6px}
+.gl{display:grid;gap:10px;margin-top:10px}
+.gi{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--seat);border-radius:16px;padding:12px 14px;--cw:54px}
+.gi b{font:800 15px Unbounded,sans-serif}
+.gi p{margin:3px 0 0;font-size:14px;color:var(--mute)}
+.row7{display:flex;flex-wrap:wrap;gap:6px;--cw:40px;margin:10px 0}
+.pill{display:inline-block;font:700 11px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--line);color:var(--ink);vertical-align:middle;margin-left:6px}
 /* overlays */
 .ov{position:fixed;inset:0;background:rgba(10,11,30,.55);display:none;place-items:center;padding:16px;z-index:50}
 .ov.on{display:grid}
-.box{background:var(--bg);color:var(--ink);border-radius:22px;padding:20px;width:min(460px,100%);max-height:100%;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.35)}
-.box h2{font:800 21px/1.15 Unbounded,sans-serif;margin:0 0 6px}
+.box{background:var(--bg);color:var(--ink);border-radius:22px;padding:20px;width:min(480px,100%);max-height:100%;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.box h2{font:800 20px/1.15 Unbounded,sans-serif;margin:0 0 6px}
 .box p{margin:6px 0;color:var(--mute)}
-.box h3{font:800 14px Unbounded,sans-serif;margin:14px 0 4px}
-.box ul{padding-left:18px;margin:4px 0}.box li{margin:3px 0}
 .pb{min-height:48px;border:0;border-radius:14px;background:var(--table);color:#fff;font:800 14px Unbounded,sans-serif;padding:0 20px}
 .sb{min-height:44px;border:0;border-radius:12px;background:var(--seat);font-weight:600;padding:0 14px}
 .foot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:16px}
 .opts{display:grid;gap:8px;margin-top:12px}
 .opt{--pc:#888;display:flex;align-items:center;gap:10px;text-align:left;min-height:56px;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:8px 12px}
 .opt:hover{border-color:var(--pc)}
-.opt .av{grid-row:auto}
 .opt .sub{margin-left:auto;font-size:12px;color:var(--mute);text-align:right}
+.pg{--pc:#888;border:2px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:10px}
+.pg .who2{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.pg .who2 .av{width:24px;height:24px;font-size:10px;border-radius:8px}
+.pg .who2 span.s{margin-left:auto;font-weight:500;font-size:12px;color:var(--mute)}
+.pcs{display:flex;flex-wrap:wrap;gap:8px 8px;--cw:46px;padding-bottom:6px}
+.pc{border:0;padding:0;background:none;border-radius:10px;position:relative}
+.pc .card{transition:transform .15s}
+.pc:hover .card{transform:translateY(-3px)}
+.pc.warn::after{content:"bust";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);background:var(--bad);color:#fff;font:700 10px/1 Inter,sans-serif;padding:3px 5px;border-radius:6px;z-index:2}
 .res{display:grid;gap:10px;margin:14px 0}
 .res .r{--pc:#888;display:grid;grid-template-columns:minmax(0,1fr) 52px 56px;gap:8px;align-items:center}
 .res .w{height:8px;background:var(--seat);border-radius:9px;overflow:hidden;margin-top:4px}.res .w i{display:block;height:100%;background:var(--pc);border-radius:9px}
@@ -150,15 +216,9 @@ header{display:flex;align-items:center;gap:6px}
 .win{font:800 clamp(26px,6vw,36px)/1.05 Unbounded,sans-serif;color:var(--table);margin:6px 0}
 :root[data-theme=dark] .win{color:var(--sun)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .win{color:var(--sun)}}
-.fld{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0}
-.fld input[type=text]{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px;width:170px}
-.fld input[type=checkbox]{width:22px;height:22px;accent-color:var(--table)}
-.seg{display:flex;background:var(--seat);border-radius:12px;padding:3px}
-.seg button{border:0;background:none;border-radius:9px;min-height:38px;padding:0 12px;font-weight:600;color:var(--mute)}
-.seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
 /* celebration */
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
-.cele{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:46}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:55}
+.cele{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:56}
 .cele div{background:var(--sun);color:#14152b;border-radius:26px;padding:22px 30px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:pop .6s cubic-bezier(.2,1.5,.4,1) both}
 .cele b{display:block;font:800 clamp(28px,7vw,44px)/1.05 Unbounded,sans-serif}
 .cele span{display:block;font:700 17px Inter,sans-serif;margin-top:6px}
@@ -170,10 +230,10 @@ header{display:flex;align-items:center;gap:6px}
 <body>
 <div id="app">
  <header>
+  <button class="ib" id="hMenu" aria-label="Main menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="tx">Menu</span></button>
   <div class="logo"><span class="chip">BG27</span><h1>Lucky Seven</h1></div>
-  <button class="hb" id="rulesBtn">Rules</button>
-  <button class="hb" id="setBtn" aria-label="Settings"><span class="tx">Settings</span><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
-  <button class="hb" id="newBtn">New</button>
+  <button class="ib" data-open="rules" aria-label="Rules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6zM12 6v14.5"/></svg><span class="tx">Rules</span></button>
+  <button class="ib" data-open="cards" aria-label="Card guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="10" height="14" rx="2" transform="rotate(-10 8 13)"/><rect x="11" y="4" width="10" height="14" rx="2"/></svg><span class="tx">Cards</span></button>
  </header>
  <section class="opps" id="opps" aria-label="Computer players"></section>
  <section class="tbl" aria-label="Draw pile">
@@ -183,6 +243,31 @@ header{display:flex;align-items:center;gap:6px}
  </section>
  <section class="p me" id="me" aria-label="Your hand"></section>
 </div>
+
+<div class="menu on" id="menu">
+ <div class="mw">
+  <div class="mtop">
+   <button class="ib" data-open="rules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6zM12 6v14.5"/></svg>Rules</button>
+   <button class="ib" data-open="cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="10" height="14" rx="2" transform="rotate(-10 8 13)"/><rect x="11" y="4" width="10" height="14" rx="2"/></svg>Card guide</button>
+  </div>
+  <div class="mmain">
+   <div class="fan" id="fan"></div>
+   <div class="mt"><span class="chip">BG27</span><h1>Lucky Seven</h1><p>Push your luck. Collect seven different numbers. First to the target wins.</p></div>
+   <div class="mform">
+    <label for="mName">Your name</label>
+    <input id="mName" type="text" maxlength="12" autocomplete="nickname" placeholder="Enter your name">
+    <div id="mBtns"></div>
+   </div>
+   <div class="mset">
+    <div class="mrow"><span>Computer speed</span><div class="seg" id="sSpd"></div></div>
+    <div class="mrow"><span>Play to</span><div class="seg" id="sTg"></div></div>
+    <div class="mrow"><label for="sOdds">Show bust chance</label><input type="checkbox" id="sOdds"></div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="sh"><h2 id="shT"></h2><button class="ib" id="shX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="sb2" id="shB"></div></div>
 <div class="ov" id="ov"><div class="box" id="box" role="dialog" aria-modal="true"></div></div>
 <canvas id="fx"></canvas>
 
@@ -192,37 +277,60 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k,d){try{const v=localStorage.getItem("l7:"+k);return v!=null?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("l7:"+k,JSON.stringify(v))}catch(e){}}};
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let CFG=Object.assign({name:"You",spd:1,odds:true,target:200},store.get("cfg",{}));
-const sleep=ms=>new Promise(r=>setTimeout(r,ms*CFG.spd));
+let CFG=Object.assign({name:"",spd:1,odds:true,target:200},store.get("cfg",{}));
+if(CFG.name==="You")CFG.name="";
+
+/* pausing (menu or guide open) and cancelling (new game) */
+const CANCEL={};let RUN=0,PAUSED=false,resumers=[];
+const unpaused=()=>PAUSED?new Promise(r=>resumers.push(r)):null;
+function setPaused(v){PAUSED=v;if(!v){resumers.forEach(r=>r());resumers=[]}}
+const sleep=ms=>{const r=RUN;return new Promise(res=>setTimeout(res,ms*CFG.spd)).then(unpaused).then(()=>{if(r!==RUN)throw CANCEL})};
+
 const SEATS=[{name:"You",col:"#ff4f8b"},{name:"Nova",col:"#ff8a1f"},{name:"Pip",col:"#12b886"},{name:"Juno",col:"#8b5cf6"}];
 const NUMC=[["#a3a8bd","#fff"],["#ff5a5f","#fff"],["#ff8a3d","#fff"],["#ffb020","#14152b"],["#f5d630","#14152b"],["#8fd14f","#14152b"],["#22c3a6","#fff"],["#ffd23f","#14152b"],["#3fa7f5","#fff"],["#4f63ff","#fff"],["#9b5cff","#fff"],["#ff5fb4","#fff"],["#e8364f","#fff"]];
-const ACT={freeze:{n:"Freeze",c:"#7fd8ff",t:"#0b3550",d:"They bank their points now and sit out the rest of the round.",svg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>'},
- three:{n:"Draw Three",c:"#ff7a1a",t:"#fff",d:"They must draw three cards in a row.",svg:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="6" width="9" height="13" rx="2" opacity=".5"/><rect x="7.5" y="4.5" width="9" height="13" rx="2" opacity=".75"/><rect x="13" y="3" width="9" height="13" rx="2"/></svg>'},
- life:{n:"Lifeline",c:"#ff4f8b",t:"#fff",d:"It cancels their next duplicate.",svg:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.1-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.9-8 11-8 11z"/></svg>'}};
-const cname=c=>c.t==="n"?`a ${c.v}`:c.t==="m"?`+${c.v}`:c.t==="x"?"×2":ACT[c.k].n;
+const PLUSC={2:["#3ff0bd","#0ea57a"],4:["#62d2ff","#2f6bff"],6:["#c9a6ff","#7c3aed"],8:["#ff9bcd","#ff2d87"],10:["#ffe066","#ff7a1a"]};
+const SV=(d,fill)=>`<svg viewBox="0 0 24 24" ${fill?'fill="currentColor"':'fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"'}>${d}</svg>`;
+const ACT={
+ freeze:{n:"Freeze",c:"#7fd8ff",t:"#0b3550",d:"Pick a player still in (you included). They bank their points now and sit out the rest of the round.",svg:SV('<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/>')},
+ three:{n:"Draw Three",c:"#ff7a1a",t:"#fff",d:"Pick a player still in (you included). They must draw three cards in a row, with no chance to bank.",svg:SV('<rect x="2" y="6" width="9" height="13" rx="2" opacity=".5"/><rect x="7.5" y="4.5" width="9" height="13" rx="2" opacity=".75"/><rect x="13" y="3" width="9" height="13" rx="2"/>',1)},
+ life:{n:"Lifeline",c:"#ff4f8b",t:"#fff",d:"Keep it. If you draw a duplicate, the duplicate and the Lifeline are thrown away and you carry on. Hold one at most: a spare goes to another player.",svg:SV('<path d="M12 21s-8-5.1-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.9-8 11-8 11z"/>',1)},
+ steal:{n:"Steal",c:"#8b5cf6",t:"#fff",d:"Take one card from any other player who hasn't bust: a number, bonus or penalty card. A number you already have busts you, so choose carefully. You can choose not to steal.",svg:SV('<path d="M21 12H8M12 7l-5 5 5 5"/><path d="M3 5v14"/>')},
+ swap:{n:"Swap",c:"#14b8a6",t:"#fff",d:"Swap one of your cards for one of another player's cards. A swap that gives someone a number they already have busts them. You can choose not to swap.",svg:SV('<path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/>')},
+ wipe:{n:"Discard",c:"#e11d48",t:"#fff",d:"Pick another player still in. All their cards are thrown away and they start the round again from 0.",svg:SV('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>')}};
+const cname=c=>c.t==="n"?`a ${c.v}`:c.t==="m"?`+${c.v}`:c.t==="x"?"×2":c.t==="neg"?`−${c.v}`:c.t==="h"?"÷2":ACT[c.k].n;
 
 let G=null,uid=0,wait=null;
-function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function rnd(n){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 function newDeck(){const d=[{t:"n",v:0}];for(let n=1;n<=12;n++)for(let k=0;k<n;k++)d.push({t:"n",v:n});
- [2,4,6,8,10].forEach(v=>d.push({t:"m",v}));d.push({t:"x"});["freeze","three","life"].forEach(k=>{for(let i=0;i<3;i++)d.push({t:"a",k})});
+ [2,4,6,8,10].forEach(v=>d.push({t:"m",v}));d.push({t:"x"});
+ [2,4,6,8].forEach(v=>d.push({t:"neg",v}));d.push({t:"h"});
+ ["freeze","three","life"].forEach(k=>{for(let i=0;i<3;i++)d.push({t:"a",k})});
+ ["steal","swap","wipe"].forEach(k=>d.push({t:"a",k}));
  d.forEach(c=>c.id=++uid);return shuffle(d)}
 
 function cardHTML(c,o={}){
  const cl=["card"];if(G&&G.arr===c.id)cl.push("arrive");if(o.gone)cl.push("gone");if(o.bad)cl.push("bad");if(o.play)cl.push("play");
- const id=`data-cid="${c.id}"`;
- if(c.t==="n"){const[bg,tx]=NUMC[c.v];return `<div class="${cl.join(" ")}" ${id} style="--c:${bg};--t:${tx}" aria-label="${c.v}"><i class="ix">${c.v}</i>${c.v}</div>`}
- if(c.t==="m")return `<div class="${cl.join(" ")} mod" ${id} aria-label="plus ${c.v}"><i class="ix">+${c.v}</i>+${c.v}</div>`;
- if(c.t==="x")return `<div class="${cl.join(" ")} x2" ${id} aria-label="times two"><i class="ix">×2</i>×2</div>`;
- const a=ACT[c.k];return `<div class="${cl.join(" ")}" ${id} style="--c:${a.c};--t:${a.t}" title="${a.n}" aria-label="${a.n}"><i class="ix">${a.svg}</i><span class="ce">${a.svg}</span></div>`}
+ const id=`data-cid="${c.id}"`,J=cl.join(" ");
+ if(c.t==="n"){const[bg,tx]=NUMC[c.v];return `<div class="${J}" ${id} style="--c:${bg};--t:${tx}" aria-label="${c.v}"><i class="ix">${c.v}</i>${c.v}</div>`}
+ if(c.t==="m"){const[a,b]=PLUSC[c.v];return `<div class="${J} plus" ${id} style="background:linear-gradient(145deg,${a},${b})" aria-label="plus ${c.v}"><i class="ix">+${c.v}</i><span class="ce"><span><span class="sg">+</span>${c.v}</span></span></div>`}
+ if(c.t==="x")return `<div class="${J} x2" ${id} aria-label="times two"><i class="ix">×2</i><span class="ce">×2</span></div>`;
+ if(c.t==="neg")return `<div class="${J} neg" ${id} aria-label="minus ${c.v}"><i class="ix">−${c.v}</i><span class="ce"><span><span class="sg">−</span>${c.v}</span></span></div>`;
+ if(c.t==="h")return `<div class="${J} half" ${id} aria-label="divide by two"><i class="ix">÷2</i><span class="ce">÷2</span></div>`;
+ const a=ACT[c.k];return `<div class="${J}" ${id} style="--c:${a.c};--t:${a.t}" title="${a.n}" aria-label="${a.n}"><i class="ix">${a.svg}</i><span class="ce">${a.svg}</span></div>`}
 
 const active=()=>G.ps.filter(p=>p.st==="in");
-function pts(p){if(p.st==="bust")return 0;let s=p.nums.reduce((a,c)=>a+c.v,0);if(p.mods.some(c=>c.t==="x"))s*=2;
- s+=p.mods.filter(c=>c.t==="m").reduce((a,c)=>a+c.v,0);if(p.nums.length>=7)s+=15;return s}
+function scoreCards(nums,mods){let s=nums.reduce((a,c)=>a+c.v,0);
+ if(mods.some(c=>c.t==="x"))s*=2;if(mods.some(c=>c.t==="h"))s=Math.floor(s/2);
+ s+=mods.reduce((a,c)=>a+(c.t==="m"?c.v:c.t==="neg"?-c.v:0),0);if(nums.length>=7)s+=15;return Math.max(0,s)}
+const pts=p=>p.st==="bust"?0:scoreCards(p.nums,p.mods);
 const pool=()=>G.deck.length?G.deck:G.discard;
 function bustP(p){if(p.life)return 0;const d=pool();if(!d.length)return 0;const h=new Set(p.nums.map(c=>c.v));return d.filter(c=>c.t==="n"&&h.has(c.v)).length/d.length}
-function draw(){if(!G.deck.length){G.deck=shuffle(G.discard);G.discard=[];ev("Draw pile empty: discards shuffled in.")}return G.deck.pop()}
+function draw(){if(!G.deck.length){G.deck=shuffle(G.discard);G.discard=[];ev("Draw pile empty: used cards shuffled back in.")}return G.deck.pop()}
 const toDiscard=(...cs)=>G.discard.push(...cs.filter(Boolean));
+const cardsOf=q=>[...q.nums,...q.mods];
 const nm=p=>p.me?"You":esc(p.name);
+const nmo=p=>p.me?"you":esc(p.name);
 const vb=(p,you,they)=>p.me?you:they;
 function ev(t){G.ev=[t,G.ev[0]||""];$("#ev").innerHTML=G.ev[0];$("#ev2").innerHTML=G.ev[1]}
 
@@ -233,7 +341,6 @@ function status(p){const turn=G.turn===p&&p.st==="in"&&!G.dealing;
  return turn?`<span class="tag on">${p.me?"Your turn":"Playing"}</span>`:TAG[p.st]?`<span class="tag ${p.st}">${TAG[p.st]}</span>`:""}
 const dots=p=>`<div class="dots" title="${p.nums.length} of 7 different numbers">${Array.from({length:7},(_,k)=>`<i class="${k<p.nums.length?"on":""}"></i>`).join("")}</div>`;
 
-/* overlap cards so a hand always fits on one row */
 function fan(h){const cs=[...h.children].filter(e=>e.classList.contains("card"));if(!cs.length)return;
  const W=h.clientWidth,w=cs[0].offsetWidth,n=cs.length,gap=Math.max(4,w*.08);
  const step=n*w+(n-1)*gap<=W?w+gap:(W-w)/(n-1);cs.forEach((c,i)=>c.style.marginLeft=i?(step-w)+"px":"0")}
@@ -256,7 +363,7 @@ function render(){
   <div class="hint">${hint(me,mine)}</div>`;
  $("#draw").onclick=()=>act(true);$("#bank").onclick=()=>act(false);
  const t=G.turn;
- $("#turnp").innerHTML=t?`<span class="turnp" style="--pc:${t.col}"><span class="av">${esc(t.name[0]).toUpperCase()}</span>${G.dealing?"Dealing to "+(t.me?"you":esc(t.name)):t.me?"Your turn":esc(t.name)+"'s turn"}</span>`:"";
+ $("#turnp").innerHTML=t?`<span class="turnp" style="--pc:${t.col}"><span class="av">${esc(t.name[0]).toUpperCase()}</span>${G.dealing?"Dealing to "+nmo(t):t.me?"Your turn":esc(t.name)+"'s turn"}</span>`:"";
  document.querySelectorAll("#app .hand").forEach(fan);
  if(before.size)document.querySelectorAll("#app [data-cid]").forEach(e=>{const r=before.get(e.dataset.cid);if(!r||e.classList.contains("arrive"))return;
   const b=e.getBoundingClientRect(),dx=r.left-b.left,dy=r.top-b.top;
@@ -272,32 +379,40 @@ function hint(me,mine){
  return G.turn?"Waiting for your turn…":"";
 }
 
-/* smooth flight from the pile, flipping face-up half way */
-async function fly(c){
- G.arr=c.id;render();
+/* card flights: from the pile (flips face up) or from another hand (glides) */
+const rectOf=c=>document.querySelector(`#app [data-cid="${c.id}"]`)?.getBoundingClientRect()||null;
+async function fly(c,from){
+ const r=RUN;G.arr=c.id;render();
  const el=document.querySelector(`#app [data-cid="${c.id}"]`);
  if(el&&!RM){
-  const a=$("#pile").getBoundingClientRect(),b=el.getBoundingClientRect(),cw=b.width;
+  const b=el.getBoundingClientRect(),cw=b.width;
   const pos=e=>{Object.assign(e.style,{left:b.left+"px",top:b.top+"px",width:b.width+"px",height:b.height+"px",marginLeft:"0"});e.style.setProperty("--cw",cw+"px");e.classList.add("flyer");document.body.append(e)};
-  const s=a.width/b.width,dx=a.left-b.left,dy=a.top-b.top,mx=dx*.45,my=dy*.45-Math.min(60,Math.abs(dy)*.25),ms=(s+1)/2*1.12;
   const D=Math.max(420,560*CFG.spd),P="perspective(900px) ";
-  const bk=document.createElement("div");bk.className="card back";bk.innerHTML="<span></span>";pos(bk);
-  try{await bk.animate([{transform:`${P}translate(${dx}px,${dy}px) scale(${s})`},{transform:`${P}translate(${mx}px,${my}px) scale(${ms}) rotateY(90deg)`}],{duration:D*.45,easing:"cubic-bezier(.45,0,.8,.6)",fill:"forwards"}).finished}catch(e){}
-  bk.remove();
-  const fc=el.cloneNode(true);fc.classList.remove("arrive");pos(fc);
-  try{await fc.animate([{transform:`${P}translate(${mx}px,${my}px) scale(${ms}) rotateY(-90deg)`},{transform:`${P}translate(0,0) scale(1.06)`,offset:.8},{transform:`${P}none`}],{duration:D*.55,easing:"cubic-bezier(.2,.6,.35,1)",fill:"forwards"}).finished}catch(e){}
-  el.classList.remove("arrive");fc.remove();
- } else el?.classList.remove("arrive");
- G.arr=null;
+  if(from){const s=from.width/b.width,dx=from.left-b.left,dy=from.top-b.top;
+   const fc=el.cloneNode(true);fc.classList.remove("arrive");pos(fc);
+   try{await fc.animate([{transform:`${P}translate(${dx}px,${dy}px) scale(${s})`},{transform:`${P}translate(${dx*.5}px,${dy*.5-40}px) scale(${(s+1)/2*1.15})`},{transform:`${P}none`}],{duration:D*1.2,easing:"cubic-bezier(.3,.7,.3,1)",fill:"forwards"}).finished}catch(e){}
+   fc.remove();
+  } else {
+   const a=$("#pile").getBoundingClientRect(),s=a.width/b.width,dx=a.left-b.left,dy=a.top-b.top,mx=dx*.45,my=dy*.45-Math.min(60,Math.abs(dy)*.25),ms=(s+1)/2*1.12;
+   const bk=document.createElement("div");bk.className="card back";bk.innerHTML="<span></span>";pos(bk);
+   try{await bk.animate([{transform:`${P}translate(${dx}px,${dy}px) scale(${s})`},{transform:`${P}translate(${mx}px,${my}px) scale(${ms}) rotateY(90deg)`}],{duration:D*.45,easing:"cubic-bezier(.45,0,.8,.6)",fill:"forwards"}).finished}catch(e){}
+   bk.remove();
+   const fc=el.cloneNode(true);fc.classList.remove("arrive");pos(fc);
+   try{await fc.animate([{transform:`${P}translate(${mx}px,${my}px) scale(${ms}) rotateY(-90deg)`},{transform:`${P}translate(0,0) scale(1.06)`,offset:.8},{transform:`${P}none`}],{duration:D*.55,easing:"cubic-bezier(.2,.6,.35,1)",fill:"forwards"}).finished}catch(e){}
+   fc.remove();
+  }
+ }
+ el?.classList.remove("arrive");if(G.arr===c.id)G.arr=null;
+ if(r!==RUN)throw CANCEL;
 }
 function flash(p){document.querySelector(`[data-pi="${p.i}"]`)?.classList.add("zap")}
 async function callout(html,col,txt,icon){
  const c=$("#call");c.style.setProperty("--cc",col);c.style.setProperty("--ct",txt);c.innerHTML=(icon||"")+`<div>${html}</div>`;c.classList.add("on");
- await sleep(1700);c.classList.remove("on");await sleep(250)}
+ try{await sleep(1800)}finally{c.classList.remove("on")}await sleep(250)}
 
 /* confetti */
 function confetti(){
- if(RM)return;const cv=$("#fx"),x=cv.getContext("2d"),W=cv.width=innerWidth*devicePixelRatio,H=cv.height=innerHeight*devicePixelRatio,dp=devicePixelRatio;
+ if(RM)return;const cv=$("#fx"),x=cv.getContext("2d"),dp=devicePixelRatio||1,W=cv.width=innerWidth*dp,H=cv.height=innerHeight*dp;
  const cols=["#ff4f8b","#ffd23f","#2f45ff","#12b886","#ff8a1f","#8b5cf6","#3fa7f5"];
  const ps=Array.from({length:180},(_,i)=>{const side=i%2;return{x:side?W*.05:W*.95,y:H*.75,vx:(side?1:-1)*(4+Math.random()*9)*dp,vy:-(10+Math.random()*12)*dp,w:(5+Math.random()*6)*dp,h:(8+Math.random()*8)*dp,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%cols.length]}});
  const t0=performance.now();
@@ -309,25 +424,49 @@ function confetti(){
 async function celebrate(p){
  confetti();const d=document.createElement("div");d.className="cele";
  d.innerHTML=`<div><b>Lucky Seven!</b><span>${p.me?"Well done, you got seven different numbers! +15":"Well done, "+esc(p.name)+"! +15 bonus"}</span></div>`;
- document.body.append(d);await sleep(2300);d.classList.add("bye");await sleep(400);d.remove()}
+ document.body.append(d);try{await sleep(2300);d.classList.add("bye");await sleep(400)}finally{d.remove()}}
 
-/* choices */
+/* dialogs */
 function modal(h){$("#box").innerHTML=h;$("#ov").classList.add("on");$("#box").querySelector("button,input")?.focus()}
 function closeModal(){$("#ov").classList.remove("on")}
-function choose(p,k,opts,title){
+const DESC={neg:c=>`Pick a player still in. Their round score goes down by ${c.v}.`,h:()=>"Pick a player still in. Their number cards score half (rounded down)."};
+function choose(p,c,opts,title,desc){
+ const k=c.t==="a"?c.k:c.t;
  if(!p.me)return sleep(900).then(()=>botTarget(p,opts,k));
+ const r=RUN;
  return new Promise(res=>{
-  modal(`<h2>${title||"You drew "+ACT[k].n}</h2><p>Pick a player. ${ACT[k].d}</p><div class="opts">${opts.map((q,i)=>`<button class="opt" data-i="${i}" style="--pc:${q.col}"><span class="av">${esc(q.name[0]).toUpperCase()}</span><b>${q.me?"You":esc(q.name)}</b><span class="sub">${pts(q)} pts this round · ${q.total} total<br>${q.nums.length} of 7 numbers · ${Math.round(bustP(q)*100)}% bust risk</span></button>`).join("")}</div>`);
+  modal(`<h2>${title||"You drew "+cname(c)}</h2><p>${desc||(ACT[k]?.d)||DESC[k](c)}</p><div class="opts">${opts.map((q,i)=>`<button class="opt" data-i="${i}" style="--pc:${q.col}"><span class="av">${esc(q.name[0]).toUpperCase()}</span><b>${q.me?"You":esc(q.name)}</b><span class="sub">${pts(q)} pts this round · ${q.total} total<br>${q.nums.length} of 7 numbers · ${Math.round(bustP(q)*100)}% bust risk</span></button>`).join("")}</div>`);
   $("#box").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{closeModal();res(opts[+b.dataset.i])});
- })}
+ }).then(v=>{if(r!==RUN)throw CANCEL;return v})}
+/* pick a card: groups = [{q, cards}], warn(q,c) marks a card that would bust you */
+function pickCard(title,desc,groups,warn,skip){
+ const r=RUN;
+ return new Promise(res=>{
+  modal(`<h2>${title}</h2><p>${desc}</p><div class="opts">${groups.map((g,gi)=>`<div class="pg" style="--pc:${g.q.col}"><div class="who2"><span class="av">${esc(g.q.name[0]).toUpperCase()}</span>${g.q.me?"Your cards":esc(g.q.name)}<span class="s">${pts(g.q)} pts${g.q.st!=="in"?" · "+TAG[g.q.st].toLowerCase():""}</span></div>
+   <div class="pcs">${g.cards.map((c,ci)=>`<button class="pc ${warn&&warn(g.q,c)?"warn":""}" data-g="${gi}" data-c="${ci}" aria-label="${cname(c)}">${cardHTML(c)}</button>`).join("")}</div></div>`).join("")}</div>
+   <div class="foot"><span></span>${skip?`<button class="sb" id="skip">${skip}</button>`:""}</div>`);
+  $("#box").querySelectorAll(".pc").forEach(b=>b.onclick=()=>{closeModal();const g=groups[+b.dataset.g];res({q:g.q,c:g.cards[+b.dataset.c]})});
+  if(skip)$("#skip").onclick=()=>{closeModal();res(null)};
+ }).then(v=>{if(r!==RUN)throw CANCEL;return v})}
 
-/* AI */
+/* computer players */
+function sim(p,add,rem){
+ let nums=p.nums.filter(x=>x!==rem),mods=p.mods.filter(x=>x!==rem);
+ if(add){if(add.t==="n"){if(nums.some(x=>x.v===add.v))return p.life?scoreCards(nums,mods)-3:0;nums=[...nums,add]}else mods=[...mods,add]}
+ return scoreCards(nums,mods)}
+const threat=q=>1+(q.total>=Math.max(...G.ps.map(x=>x.total))?.5:0);
 function botTarget(p,opts,k){
  const o=opts.filter(q=>q!==p);
  if(k==="life")return [...opts].sort((a,b)=>a.total-b.total)[0];
  if(!o.length)return p;
  if(k==="freeze"){if(opts.includes(p)&&pts(p)>=18&&bustP(p)>.28)return p;return o.sort((a,b)=>(b.total+pts(b)*1.5)-(a.total+pts(a)*1.5))[0]}
+ if(k==="neg"||k==="h"||k==="wipe")return o.sort((a,b)=>pts(b)*threat(b)-pts(a)*threat(a))[0];
  return o.sort((a,b)=>(bustP(b)*(pts(b)+10)+b.total/40)-(bustP(a)*(pts(a)+10)+a.total/40))[0]}
+const without=(p,c)=>Object.assign({},p,{nums:p.nums.filter(x=>x!==c),mods:p.mods.filter(x=>x!==c)});
+function botSteal(p,vict){let best=null,bv=0;
+ vict.forEach(q=>cardsOf(q).forEach(c=>{const v=(sim(p,c)-pts(p))+(pts(q)-sim(q,null,c))*threat(q)*.8;if(v>bv){bv=v;best={q,c}}}));return best}
+function botSwap(p,vict){let best=null,bv=0;
+ cardsOf(p).forEach(m=>vict.forEach(q=>cardsOf(q).forEach(c=>{const v=(sim(without(p,m),c)-pts(p))+(pts(q)-sim(without(q,c),m))*threat(q)*.8;if(v>bv){bv=v;best={m,q,c}}})));return best}
 function botHit(p){
  const s=pts(p);if(s===0||p.life)return true;
  const pb=bustP(p),h=new Set(p.nums.map(c=>c.v)),safe=pool().filter(c=>c.t==="n"&&!h.has(c.v));
@@ -338,135 +477,217 @@ function botHit(p){
  let r=p.risk;if(best>=G.target*.8&&p.total+s<best)r*=1.6;
  return gain*r>pb*s}
 
-/* resolving a card */
-async function give(p,c,pend){
+/* a number, bonus or penalty card arrives in p's hand (from the pile or another hand) */
+async function addCard(p,c,from,how="drew"){
  if(c.t==="n"){
   const dup=p.nums.some(x=>x.v===c.v);
-  if(dup&&p.life){p.acts.push(c);await fly(c);ev(`${nm(p)} drew another ${c.v}, but the Lifeline saves ${vb(p,"you","them")}.`);
-   await callout(`Saved by the Lifeline<small>${nm(p)} drew a second ${c.v}: both discarded</small>`,ACT.life.c,"#fff",ACT.life.svg);
+  if(dup&&p.life){p.acts.push(c);await fly(c,from);ev(`${nm(p)} ${how} another ${c.v}, but the Lifeline saves ${vb(p,"you","them")}.`);
+   await callout(`Saved by the Lifeline<small>${nm(p)} ${how} a second ${c.v}: both thrown away</small>`,ACT.life.c,"#fff",ACT.life.svg);
    p.acts=p.acts.filter(x=>x!==c);toDiscard(c,p.life);p.life=null;render();return}
-  if(dup){p.bust=c;p.st="bust";await fly(c);render();flash(p);ev(`${nm(p)} drew another ${c.v}: <b>bust</b>.`);
+  if(dup){p.bust=c;p.st="bust";await fly(c,from);render();flash(p);ev(`${nm(p)} ${how} another ${c.v}: <b>bust</b>.`);
    await callout(`${p.me?"You bust":esc(p.name)+" busts"}<small>a second ${c.v}: 0 points this round</small>`,"#ff4d5e","#fff");return}
-  p.nums.push(c);await fly(c);
+  p.nums.push(c);await fly(c,from);
   if(p.nums.length===7){p.st="seven";G.over=true;render();ev(`${nm(p)} got seven different numbers: <b>Lucky Seven, +15</b>!`);await celebrate(p);return}
-  ev(`${nm(p)} drew ${cname(c)}.`);
- } else if(c.t!=="a"){p.mods.push(c);await fly(c);ev(`${nm(p)} drew ${cname(c)}${c.t==="x"?": number cards score double":" bonus points"}.`)}
- else if(c.k==="life"){
-  if(!p.life){p.life=c;await fly(c);ev(`${nm(p)} drew a Lifeline: the next duplicate won't bust ${vb(p,"you","them")}.`)}
-  else{p.acts.push(c);await fly(c);const el=active().filter(q=>q!==p&&!q.life);
-   if(el.length){ev(`${nm(p)} already ${vb(p,"have","has")} a Lifeline, so this one goes to someone else.`);
-    const t=await choose(p,"life",el,"Give away your spare Lifeline");p.acts=p.acts.filter(x=>x!==c);t.life=c;render();flash(t);ev(`${nm(p)} gave a Lifeline to ${nm(t)}.`)}
-   else{p.acts=p.acts.filter(x=>x!==c);toDiscard(c);render();ev(`${nm(p)} drew a spare Lifeline nobody can take: discarded.`)}}
- } else {p.acts.push(c);await fly(c);
-  if(pend){pend.push(c);ev(`${nm(p)} drew ${ACT[c.k].n}: it's played after the three cards.`)}
-  else{ev(`${nm(p)} drew <b>${ACT[c.k].n}</b> and picks a player.`);await sleep(600);await action(p,c);return}}
- await sleep(900);
+ } else {p.mods.push(c);await fly(c,from)}
+ ev(`${nm(p)} ${how} ${cname(c)}${c.t==="x"?": number cards score double":c.t==="m"?" bonus points":""}.`);
 }
 
-async function action(p,c){
- const opts=active();
- if(!opts.length){p.acts=p.acts.filter(x=>x!==c);toDiscard(c);render();return}
+async function give(p,c,pend){
+ if(c.t==="n"||c.t==="m"||c.t==="x"){await addCard(p,c,null);if(p.st!=="bust"&&!G.over)await sleep(900);return}
+ if(c.t==="a"&&c.k==="life"){
+  if(!p.life){p.life=c;await fly(c,null);ev(`${nm(p)} drew a Lifeline: the next duplicate won't bust ${vb(p,"you","them")}.`)}
+  else{p.acts.push(c);await fly(c,null);const el=active().filter(q=>q!==p&&!q.life);
+   if(el.length){ev(`${nm(p)} already ${vb(p,"have","has")} a Lifeline, so this one goes to someone else.`);
+    const t=await choose(p,c,el,"Give away your spare Lifeline","You can only hold one. Pick a player still in who hasn't got one.");p.acts=p.acts.filter(x=>x!==c);t.life=c;render();flash(t);ev(`${nm(p)} gave a Lifeline to ${nmo(t)}.`)}
+   else{p.acts=p.acts.filter(x=>x!==c);toDiscard(c);render();ev(`${nm(p)} drew a spare Lifeline nobody can take: thrown away.`)}}
+  await sleep(900);return}
+ p.acts.push(c);await fly(c,null);
+ if(pend){pend.push(c);ev(`${nm(p)} drew ${cname(c)}: it's played after the three cards.`);await sleep(900);return}
+ ev(`${nm(p)} drew <b>${cname(c)}</b>.`);await sleep(600);await play(p,c);
+}
+
+const done=(p,c)=>{p.acts=p.acts.filter(x=>x!==c)};
+const drop=(q,c)=>{q.nums=q.nums.filter(x=>x!==c);q.mods=q.mods.filter(x=>x!==c)};
+async function play(p,c){
+ const k=c.t==="a"?c.k:c.t,a=ACT[k];
+ const others=G.ps.filter(q=>q!==p&&q.st!=="bust"&&cardsOf(q).length);
+ let opts=k==="wipe"?active().filter(q=>q!==p):k==="steal"||k==="swap"?others:active();
+ if(k==="swap"&&!cardsOf(p).length)opts=[];
+ if(!opts.length){done(p,c);toDiscard(c);render();ev(`${nm(p)} drew ${cname(c)} but there's nobody to use it on: thrown away.`);await sleep(900);return}
  if(!p.me){G.thinking=true;render()}
- const t=await choose(p,c.k,opts);G.thinking=false;p.acts=p.acts.filter(x=>x!==c);toDiscard(c);render();
- const a=ACT[c.k],tn=t===p?vb(p,"yourself","themselves"):t.me?"you":esc(t.name);
- if(c.k==="freeze"){t.st="frozen";render();flash(t);
+ if(k==="neg"||k==="h"){
+  const t=await choose(p,c,opts);G.thinking=false;const from=rectOf(c);done(p,c);t.mods.push(c);await fly(c,from);flash(t);
+  const tn=t===p?vb(p,"yourself","themselves"):nmo(t);
+  ev(`${nm(p)} gave ${cname(c)} to ${tn}.`);
+  await callout(`${nm(p)} hit ${tn} with ${cname(c)}<small>${k==="h"?"number cards now score half":`${c.v} points off this round`}</small>`,"#1d1e36",k==="h"?"#7fd8ff":"#ff6b7a");return}
+ if(k==="steal"){
+  let ch;const warn=(q,x)=>x.t==="n"&&p.nums.some(y=>y.v===x.v)&&!p.life;
+  if(p.me)ch=await pickCard("You drew Steal","Take one card from another player. Cards marked bust would give you a duplicate.",opts.map(q=>({q,cards:cardsOf(q)})),warn,"Don't steal");
+  else{await sleep(900);ch=botSteal(p,opts)}
+  G.thinking=false;done(p,c);toDiscard(c);render();
+  if(!ch){ev(`${nm(p)} chose not to steal.`);await sleep(800);return}
+  const from=rectOf(ch.c);drop(ch.q,ch.c);
+  await callout(`${nm(p)} stole ${ch.q.me?"your":esc(ch.q.name)+"'s"} ${cname(ch.c).replace(/^a /,"")}`,a.c,a.t,a.svg);
+  await addCard(p,ch.c,from,"stole");flash(ch.q);if(p.st!=="bust"&&!G.over)await sleep(700);return}
+ if(k==="swap"){
+  let ch;
+  if(p.me){const m=await pickCard("You drew Swap: pick one of your cards","This card goes to the other player.",[{q:p,cards:cardsOf(p)}],null,"Don't swap");
+   if(m){const t=await pickCard(`Swap your ${cname(m.c).replace(/^a /,"")} for…`,"Pick the card you want. Cards marked bust would give you a duplicate.",opts.map(q=>({q,cards:cardsOf(q)})),(q,x)=>x.t==="n"&&p.nums.some(y=>y!==m.c&&y.v===x.v)&&!p.life,"Don't swap");
+    if(t)ch={m:m.c,q:t.q,c:t.c}}}
+  else{await sleep(900);ch=botSwap(p,opts)}
+  G.thinking=false;done(p,c);toDiscard(c);render();
+  if(!ch){ev(`${nm(p)} chose not to swap.`);await sleep(800);return}
+  const rM=rectOf(ch.m),rC=rectOf(ch.c);drop(p,ch.m);drop(ch.q,ch.c);
+  await callout(`${nm(p)} swapped ${vb(p,"your","their")} ${cname(ch.m).replace(/^a /,"")} for ${ch.q.me?"your":esc(ch.q.name)+"'s"} ${cname(ch.c).replace(/^a /,"")}`,a.c,a.t,a.svg);
+  await addCard(p,ch.c,rC,"got");
+  if(G.over){if(ch.m.t==="n")ch.q.nums.push(ch.m);else ch.q.mods.push(ch.m);render();return}
+  await addCard(ch.q,ch.m,rM,"got");flash(ch.q);await sleep(700);return}
+ const t=await choose(p,c,opts);G.thinking=false;done(p,c);toDiscard(c);render();
+ const tn=t===p?vb(p,"yourself","themselves"):nmo(t);
+ if(k==="wipe"){toDiscard(...cardsOf(t),t.life,...t.acts);t.nums=[];t.mods=[];t.life=null;t.acts=[];render();flash(t);
+  ev(`${nm(p)} discarded all of ${t.me?"your":esc(t.name)+"'s"} cards.`);
+  await callout(`${nm(p)} wiped ${tn}<small>all cards thrown away: back to 0</small>`,a.c,a.t,a.svg);return}
+ if(k==="freeze"){t.st="frozen";render();flash(t);
   ev(`${nm(p)} froze ${tn}: ${pts(t)} points banked.`);
-  await callout(`${nm(p)} froze ${tn}<small>${pts(t)} points banked, out for this round</small>`,a.c,a.t,a.svg)}
- else{ev(`${nm(p)} played Draw Three on ${tn}.`);flash(t);
-  await callout(`${nm(p)} played Draw Three on ${tn}<small>${t.me?"you must draw three cards":"they must draw three cards"}</small>`,a.c,a.t,a.svg);
-  const pend=[],keep=G.turn;G.turn=t;render();
-  for(let i=0;i<3&&t.st==="in"&&!G.over;i++){
-   if(t.me){G.forced=`card ${i+1} of 3`;await human();G.forced=null}
-   await give(t,draw(),pend)}
-  for(const x of pend){if(t.st==="in"&&!G.over)await action(t,x);else{t.acts=t.acts.filter(y=>y!==x);toDiscard(x)}}
-  G.turn=keep;render()}
+  await callout(`${nm(p)} froze ${tn}<small>${pts(t)} points banked, out for this round</small>`,a.c,a.t,a.svg);return}
+ ev(`${nm(p)} played Draw Three on ${tn}.`);flash(t);
+ await callout(`${nm(p)} played Draw Three on ${tn}<small>${t.me?"you must draw three cards":"they must draw three cards"}</small>`,a.c,a.t,a.svg);
+ const pend=[],keep=G.turn;G.turn=t;render();
+ for(let i=0;i<3&&t.st==="in"&&!G.over;i++){
+  if(t.me){G.forced=`card ${i+1} of 3`;await human();G.forced=null}
+  await give(t,draw(),pend)}
+ for(const x of pend){if(t.st==="in"&&!G.over)await play(t,x);else{done(t,x);toDiscard(x)}}
+ G.turn=keep;render();
 }
 
 /* round flow */
-function human(){return new Promise(r=>{wait=r;render()})}
-function act(hit){if(!wait||(G.forced&&!hit))return;const w=wait;wait=null;render();w(hit)}
+function human(){const r=RUN;return new Promise(res=>{wait=res;render()}).then(v=>{if(r!==RUN)throw CANCEL;return v})}
+function act(hit){if(!wait||(G.forced&&!hit)||PAUSED)return;const w=wait;wait=null;render();w(hit)}
 
-async function round(){
- const run=G.run;
+async function round(){try{await playRound()}catch(e){if(e!==CANCEL)throw e}}
+async function playRound(){
  G.ps.forEach(p=>Object.assign(p,{nums:[],mods:[],acts:[],life:null,bust:null,st:"in"}));
+ G.deck=newDeck();G.discard=[];
  G.over=false;G.turn=null;G.forced=null;G.ev=[];snap();render();
  const n=4,order=Array.from({length:n},(_,i)=>G.ps[(G.dealer+1+i)%n]);
- ev(`Round ${G.round}: dealing one card to everyone.`);await sleep(900);
- G.dealing=true;for(const p of order){if(run!==G.run)return;if(p.st!=="in"||G.over)continue;G.turn=p;await give(p,draw())}G.dealing=false;
+ ev(`Round ${G.round}: freshly shuffled deck, dealing one card each.`);await sleep(1000);
+ G.dealing=true;for(const p of order){if(p.st!=="in"||G.over)continue;G.turn=p;await give(p,draw())}G.dealing=false;
  let i=0;
  while(!G.over&&active().length){
-  if(run!==G.run)return;
   const p=order[i++%n];if(p.st!=="in")continue;
   G.turn=p;let hit;
   if(p.me){ev(`Draw a card, or bank ${pts(p)} points.`);hit=await human()}
   else{G.thinking=true;render();await sleep(1300);G.thinking=false;hit=botHit(p)}
-  if(run!==G.run)return;
   if(hit)await give(p,draw());
   else{p.st="stayed";ev(`${nm(p)} banked ${pts(p)} points.`);render();flash(p);await sleep(1100)}
  }
- if(run!==G.run)return;
  G.turn=null;render();await sleep(800);
  const res=G.ps.map(p=>({p,g:pts(p),st:p.st}));res.forEach(r=>r.p.total+=r.g);
- G.ps.forEach(p=>toDiscard(...p.nums,...p.mods,p.life,p.bust,...p.acts));
  summary(res);
 }
 
 function summary(res){
- const top=Math.max(...G.ps.map(p=>p.total)),lead=G.ps.filter(p=>p.total===top),done=top>=G.target&&lead.length===1;
+ const top=Math.max(...G.ps.map(p=>p.total)),lead=G.ps.filter(p=>p.total===top),fin=top>=G.target&&lead.length===1;
  const why={stayed:"banked",frozen:"frozen",bust:"bust",seven:"Lucky Seven",in:"still in"};
  const rows=[...res].sort((a,b)=>b.p.total-a.p.total).map(({p,g,st})=>`<div class="r" style="--pc:${p.col}"><div><b>${p.me?"You":esc(p.name)}</b> <small>${why[st]}</small><div class="w"><i style="width:${Math.min(100,p.total/G.target*100)}%"></i></div></div><div class="g">+${g}</div><div class="num">${p.total}</div></div>`).join("");
- if(done){const w=lead[0];G.done=true;snap();if(w.me)confetti();
-  modal(`<h2>Game over</h2><div class="win">${w.me?"You win!":esc(w.name)+" wins"}</div><p>${w.total} points after ${G.round} rounds.</p><div class="res">${rows}</div><div class="foot"><span></span><button class="pb" id="mA">Play again</button></div>`);
-  $("#mA").onclick=()=>{closeModal();start()};ev(`${w.me?"You win":esc(w.name)+" wins"} with ${w.total}.`)}
+ if(fin){const w=lead[0];G.done=true;snap();if(w.me)confetti();
+  modal(`<h2>Game over</h2><div class="win">${w.me?"You win!":esc(w.name)+" wins"}</div><p>${w.total} points after ${G.round} rounds.</p><div class="res">${rows}</div><div class="foot"><button class="sb" id="mM">Main menu</button><button class="pb" id="mA">Play again</button></div>`);
+  $("#mA").onclick=()=>{closeModal();start()};$("#mM").onclick=()=>{closeModal();showMenu()};ev(`${w.me?"You win":esc(w.name)+" wins"} with ${w.total}.`)}
  else{modal(`<h2>Round ${G.round} scores</h2>${top>=G.target?`<p>Tie at the top on ${top}: one more round.</p>`:`<p>First to ${G.target} wins.</p>`}<div class="res">${rows}</div><div class="foot"><span></span><button class="pb" id="mN">Next round</button></div>`);
   $("#mN").onclick=()=>{closeModal();G.round++;G.dealer=(G.dealer+1)%4;round()}}
 }
 
 function start(sv){
- wait=null;const run=(G?.run||0)+1;
- G={run,target:CFG.target,round:1,dealer:Math.floor(Math.random()*4),deck:newDeck(),discard:[],ev:[],
-  ps:SEATS.map((s,i)=>({i,me:i===0,name:i===0?CFG.name:s.name,col:s.col,total:0,risk:[1,.8,1.05,1.3][i],nums:[],mods:[],acts:[],life:null,bust:null,st:"in"}))};
+ RUN++;wait=null;setPaused(false);closeModal();
+ G={target:CFG.target,round:1,dealer:rnd(4),deck:[],discard:[],ev:[],
+  ps:SEATS.map((s,i)=>({i,me:i===0,name:i===0?(CFG.name||"You"):s.name,col:s.col,total:0,risk:[1,.8,1.05,1.3][i],nums:[],mods:[],acts:[],life:null,bust:null,st:"in"}))};
  if(sv){G.round=sv.round;G.dealer=sv.dealer;G.target=sv.target||200;sv.totals.forEach((t,i)=>G.ps[i].total=t)}
- round();
+ hideMenu();round();
 }
 
 let SNAP={};
 function snap(){SNAP=G&&!G.done?{round:G.round,dealer:G.dealer,target:G.target,totals:G.ps.map(p=>p.total)}:{};store.set("save2",SNAP)}
 window.claude?.hot?.snapshot?.(()=>SNAP);
 
-function rules(cb){modal(`<h2>How to play</h2>
- <p>You against Nova, Pip and Juno. First past ${G?.target||CFG.target} points wins.</p>
- <h3>On your turn</h3><ul><li><b>Draw card</b>: take the top card of the pile.</li><li><b>Bank</b>: keep this round's points and sit out until the next round.</li><li>Draw a number you already have and you <b>bust</b>: 0 points for the round.</li><li>Seven different numbers is a <b>Lucky Seven</b>: +15 and the round ends for everyone.</li></ul>
- <h3>The cards</h3><ul><li>Numbers 0–12. There are as many of each number as its value (twelve 12s, one 1, one 0), so high numbers repeat more.</li><li><b>+2 to +10</b> add points, <b>×2</b> doubles your number cards. They never bust you.</li><li><b>Freeze</b>: pick a player still in (you included). They bank their points and are out for the round.</li><li><b>Draw Three</b>: pick a player still in. They must draw three cards in a row, with no chance to bank.</li><li><b>Lifeline</b>: cancels your next duplicate. Hold one at most; a spare goes to another player.</li></ul>
- <h3>Scoring</h3><p>Numbers (×2 if you have it) + bonus cards + 15 for Lucky Seven. Everyone gets one card at the start of each round; the pile carries over between rounds.</p>
- <p>Keys: D to draw, B to bank.</p>
- <div class="foot"><span></span><button class="pb" id="ok">Got it</button></div>`);$("#ok").onclick=()=>{closeModal();if(typeof cb==="function")cb()}}
+/* main menu */
+const SPDS=[[1.6,"Relaxed"],[1,"Normal"],[.6,"Quick"]],TGS=[[100,"100"],[200,"200"],[300,"300"]];
+const segHTML=(opts,v)=>opts.map(([val,l])=>`<button data-v="${val}" class="${val==v?"on":""}">${l}</button>`).join("");
+function showMenu(){
+ if(G&&!G.done)setPaused(true);
+ const live=G&&!G.done,sv=store.get("save2",{}),saved=!live&&sv&&sv.totals;
+ const info=live?`Round ${G.round} · ${G.ps.map(p=>`${p.me?"You":p.name} ${p.total}`).join(" · ")}`:saved?`Round ${sv.round} · ${sv.totals.map((t,i)=>`${i?SEATS[i].name:"You"} ${t}`).join(" · ")}`:"";
+ $("#mBtns").innerHTML=(live||saved)?`<div style="display:grid;gap:10px"><button class="mbtn" id="mCont">Continue<small>${esc(info)}</small></button><button class="mbtn alt" id="mNew">New game</button></div>`:`<button class="mbtn" id="mNew">Play</button>`;
+ $("#mNew").onclick=()=>{saveName();start()};
+ if($("#mCont"))$("#mCont").onclick=()=>{saveName();if(live){G.ps[0].name=CFG.name||"You";hideMenu();setPaused(false);render()}else start(sv)};
+ $("#mName").value=CFG.name;
+ $("#sSpd").innerHTML=segHTML(SPDS,CFG.spd);$("#sTg").innerHTML=segHTML(TGS,CFG.target);$("#sOdds").checked=CFG.odds;
+ $("#menu").classList.add("on");
+}
+function hideMenu(){$("#menu").classList.remove("on")}
+function saveName(){CFG.name=$("#mName").value.trim().slice(0,12);store.set("cfg",CFG)}
+$("#mName").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();($("#mCont")||$("#mNew")).click()}});
+$("#sSpd").onclick=e=>{const b=e.target.closest("button");if(!b)return;CFG.spd=+b.dataset.v;store.set("cfg",CFG);$("#sSpd").innerHTML=segHTML(SPDS,CFG.spd)};
+$("#sTg").onclick=e=>{const b=e.target.closest("button");if(!b)return;CFG.target=+b.dataset.v;store.set("cfg",CFG);$("#sTg").innerHTML=segHTML(TGS,CFG.target)};
+$("#sOdds").onchange=e=>{CFG.odds=e.target.checked;store.set("cfg",CFG);render()};
+$("#fan").innerHTML='<div class="card back"><span></span></div>'+cardHTML({t:"n",v:7,id:-2})+cardHTML({t:"m",v:10,id:-1});
+$("#hMenu").onclick=showMenu;
 
-function settings(){
- const seg=(id,opts,v)=>`<div class="seg" id="${id}">${opts.map(([val,l])=>`<button data-v="${val}" class="${val==v?"on":""}">${l}</button>`).join("")}</div>`;
- modal(`<h2>Settings</h2>
-  <div class="fld"><label for="sName">Your name</label><input type="text" id="sName" maxlength="12" value="${esc(CFG.name)}"></div>
-  <div class="fld"><span>Computer speed</span>${seg("sSpd",[[1.6,"Relaxed"],[1,"Normal"],[.6,"Quick"]],CFG.spd)}</div>
-  <div class="fld"><label for="sOdds">Show bust chance</label><input type="checkbox" id="sOdds" ${CFG.odds?"checked":""}></div>
-  <div class="fld"><span>Play to (new game)</span>${seg("sTg",[[100,"100"],[200,"200"],[300,"300"]],CFG.target)}</div>
-  <div class="foot"><span></span><button class="pb" id="sOk">Done</button></div>`);
- $("#box").querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))});
- $("#sOk").onclick=()=>{CFG.name=$("#sName").value.trim()||"You";CFG.spd=+$("#sSpd .on").dataset.v;CFG.odds=$("#sOdds").checked;CFG.target=+$("#sTg .on").dataset.v;
-  store.set("cfg",CFG);if(G)G.ps[0].name=CFG.name;closeModal();render()}}
-
-$("#rulesBtn").onclick=()=>rules();$("#setBtn").onclick=settings;
-$("#newBtn").onclick=()=>{modal(`<h2>Start a new game?</h2><p>The current scores will be lost.</p><div class="foot"><button class="sb" id="no">Cancel</button><button class="pb" id="yes">New game</button></div>`);
- $("#no").onclick=closeModal;$("#yes").onclick=()=>{closeModal();start()}};
-document.addEventListener("keydown",e=>{if($("#ov").classList.contains("on")||e.target.matches("input"))return;
+/* rules and card guide */
+const IMG=(f,alt,cap)=>`<img class="shot" src="shots/${f}.webp" alt="${alt}" loading="lazy" onerror="this.nextElementSibling.remove();this.remove()"><p class="cap">${cap}</p>`;
+let gid=-1000;const C=c=>cardHTML(Object.assign({id:gid--},c));
+function rulesHTML(){return `
+ <p>You play against Nova, Pip and Juno. Each round, take cards one at a time and decide when to stop. The first player past the target (${CFG.target}) at the end of a round wins.</p>
+ <h3>Your turn</h3>
+ <ul><li><b>Draw card</b> takes the top card of the pile.</li><li><b>Bank</b> keeps this round's points and sits you out until the next round.</li></ul>
+ ${IMG("turn","Your turn: your hand with Draw card and Bank buttons","Your hand is at the bottom; the blue strip shows the pile and whose turn it is.")}
+ <h3>Don't draw a duplicate</h3>
+ <p>Draw a number you already have and you <b>bust</b>: 0 points for the round. High numbers repeat most: there are twelve 12s but only one 1.</p>
+ ${IMG("bust","A bust: the duplicate card ringed in red","The duplicate is ringed in red and your other cards turn grey.")}
+ <h3>Lucky Seven</h3>
+ <p>Collect seven different numbers for a <b>Lucky Seven</b>: +15 points and the round ends straight away for everyone.</p>
+ ${IMG("seven","Lucky Seven celebration with confetti","Confetti and a well-done banner for a Lucky Seven.")}
+ <h3>When someone picks on you</h3>
+ <p>Penalty and action cards let players pick on each other. A banner in the blue strip always says who did what. If you're hit with Draw Three, you must press Draw card three times.</p>
+ ${IMG("forced","Draw Three played on you: an orange forced Draw button","Draw Three on you: Bank is switched off until you've drawn all three.")}
+ <h3>Scoring a round</h3>
+ <ul><li>Add up your number cards.</li><li>×2 doubles that total; ÷2 halves it (rounded down).</li><li>Add bonus cards and take off penalty cards.</li><li>+15 for a Lucky Seven. A round score never goes below 0.</li></ul>
+ <div class="row7">${[{t:"n",v:3},{t:"n",v:6},{t:"n",v:9},{t:"n",v:11},{t:"x"},{t:"m",v:4},{t:"neg",v:2}].map(C).join("")}</div>
+ <p>Example: (3 + 6 + 9 + 11) × 2 + 4 − 2 = <b>60</b> points.</p>
+ <h3>Shuffling</h3>
+ <p>Every round starts with all 102 cards freshly shuffled. If the pile runs out mid-round, the used cards are shuffled back in.</p>
+ <h3>Keys</h3><p>D to draw, B to bank.</p>`}
+function cardsHTML(){
+ const it=(c,t,d,n)=>`<div class="gi">${C(c)}<div><b>${t}</b>${n?`<span class="pill">${n}</span>`:""}<p>${d}</p></div></div>`;
+ return `
+ <p>102 cards in all. Open this guide from the Cards icon at any time; the game pauses while it's open.</p>
+ <h3>Numbers 0–12 <span class="pill">79 cards</span></h3>
+ <p>There are as many of each number as its value: twelve 12s, eleven 11s … one 1, and a single 0.</p>
+ <div class="row7">${Array.from({length:13},(_,v)=>C({t:"n",v})).join("")}</div>
+ <h3>Bonus cards <span class="pill">6 cards</span></h3>
+ <p>They go straight into your hand and never bust you.</p>
+ <div class="gl">${[2,4,6,8,10].map(v=>it({t:"m",v},"+"+v,`Adds ${v} points to your round.`,"1 card")).join("")}${it({t:"x"},"×2","Doubles the total of your number cards (bonus cards aren't doubled).","1 card")}</div>
+ <h3>Penalty cards <span class="pill">5 cards</span></h3>
+ <p>When you draw one, you choose which player still in the round gets it (yourself only if nobody else is left).</p>
+ <div class="gl">${[2,4,6,8].map(v=>it({t:"neg",v},"−"+v,`Takes ${v} points off that player's round.`,"1 card")).join("")}${it({t:"h"},"÷2","Halves the total of that player's number cards, rounded down. With ×2 as well, they cancel out.","1 card")}</div>
+ ${IMG("pick","Choosing which player gets a penalty card","Choosing who gets a penalty card: each player's points and bust risk are shown.")}
+ <h3>Action cards <span class="pill">12 cards</span></h3>
+ <div class="gl">${it({t:"a",k:"freeze"},"Freeze",ACT.freeze.d,"3 cards")}${it({t:"a",k:"three"},"Draw Three",ACT.three.d,"3 cards")}${it({t:"a",k:"life"},"Lifeline",ACT.life.d,"3 cards")}${it({t:"a",k:"steal"},"Steal",ACT.steal.d,"1 card")}${it({t:"a",k:"swap"},"Swap",ACT.swap.d,"1 card")}${it({t:"a",k:"wipe"},"Discard",ACT.wipe.d,"1 card")}</div>
+ ${IMG("steal","Choosing a card to steal","Steal: tap the card you want. Cards that would give you a duplicate are marked bust.")}
+ <p>Penalty and action cards drawn during a Draw Three are played after the three cards.</p>`}
+function openSheet(k){$("#shT").textContent=k==="rules"?"How to play":"Card guide";$("#shB").innerHTML=k==="rules"?rulesHTML():cardsHTML();$("#sheet").classList.add("on");$("#sheet").scrollTop=0;
+ if(G&&!G.done)setPaused(true);$("#shX").focus()}
+function closeSheet(){$("#sheet").classList.remove("on");if(!$("#menu").classList.contains("on"))setPaused(false)}
+document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openSheet(b.dataset.open));
+$("#shX").onclick=closeSheet;
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&$("#sheet").classList.contains("on"))return closeSheet();
+ if($("#ov").classList.contains("on")||$("#menu").classList.contains("on")||$("#sheet").classList.contains("on")||e.target.matches("input"))return;
  if(e.key==="d"||e.key==="D")act(true);else if(e.key==="b"||e.key==="B")act(false)});
 const ro=new ResizeObserver(()=>document.querySelectorAll("#app .hand").forEach(fan));ro.observe($("#app"));
 
-function boot(data){
- const sv=data&&data.totals?data:store.get("save2",{});
- if(sv&&sv.totals){start(sv);ev(`Welcome back: round ${sv.round}.`)}
- else if(!store.get("seen",false)){store.set("seen",true);rules(()=>start())}else start();
-}
+if(/[?&]shots/.test(location.search))window.L7={get G(){return G},set G(v){G=v},render,callout,celebrate,choose,pickCard,modal,closeModal,start,hideMenu,showMenu,openSheet,cardHTML,setWait:v=>{wait=v},stop:()=>{RUN++},ev,confetti};
 try{if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+function boot(data){if(data&&data.totals)store.set("save2",data);showMenu()}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>

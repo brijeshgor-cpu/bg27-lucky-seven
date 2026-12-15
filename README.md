@@ -8,8 +8,25 @@ Play it by opening `index.html` in a browser. It's a single page with its own fo
 - **Draw card** to take another card, or **Bank** to keep this round's points and sit out the rest of the round.
 - Draw a number you already have and you **bust**: 0 points for the round.
 - Seven different numbers is a **Lucky Seven**: +15 and the round ends for everyone.
-- Deck (94 cards): numbers 0–12 (as many of each as its value, one 0), +2/+4/+6/+8/+10, ×2, and 3 each of
-  **Freeze** (a player banks and is out), **Draw Three** (a player must draw three) and **Lifeline** (cancels one duplicate).
+- Every round starts with all 102 cards freshly shuffled.
+
+## The deck (102 cards)
+| Cards | Count | Effect |
+|---|---|---|
+| Numbers 0–12 | 79 | As many of each as its value (one 0) |
+| +2, +4, +6, +8, +10 | 1 each | Bonus points |
+| ×2 | 1 | Doubles your number cards |
+| −2, −4, −6, −8 | 1 each | You choose which player still in loses the points |
+| ÷2 | 1 | You choose which player still in has their number cards halved |
+| Freeze | 3 | A player banks now and is out for the round |
+| Draw Three | 3 | A player must draw three cards |
+| Lifeline | 3 | Cancels one duplicate |
+| Steal | 1 | Take one card from another player |
+| Swap | 1 | Swap one of your cards for another player's |
+| Discard | 1 | Another player loses all their cards and starts again from 0 |
+
+Scoring: number cards (×2, ÷2) + bonus − penalty + 15 for a Lucky Seven, never below 0.
+The in-game Rules and Card guide (icons at the top of the menu) have screenshots, in `shots/`.
 
 ## Make it live with GitHub Pages
 Settings → Pages → Deploy from a branch → `main` / `/ (root)`. The game is then at
