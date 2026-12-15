@@ -2,7 +2,7 @@
 
 A push-your-luck card game: you against three computer players (Nova, Pip and Juno). First to 200 points wins.
 
-Play it by opening `index.html` in a browser. It's one self-contained file (it loads Google Fonts only).
+Play it by opening `index.html` in a browser. It's a single page with its own fonts and icons, and works offline after the first visit (`sw.js`).
 
 ## Rules in brief
 - **Draw card** to take another card, or **Bank** to keep this round's points and sit out the rest of the round.
@@ -18,4 +18,7 @@ Settings → Pages → Deploy from a branch → `main` / `/ (root)`. The game is
 ## Add to your phone's home screen
 - **iPhone (Safari):** open the game, tap Share, then **Add to Home Screen**.
 - **Android (Chrome):** open the game, tap ⋮, then **Add to Home screen** (or **Install app**).
-It opens full screen with the Lucky Seven icon.
+It opens full screen with the Lucky Seven icon and works offline once it has been opened online.
+
+## Updating
+The phone serves its saved copy first and downloads any new version in the background, so a change shows on the next launch. Bump `CACHE` in `sw.js` when you add or rename files.

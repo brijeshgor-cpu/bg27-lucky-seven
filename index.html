@@ -13,10 +13,10 @@
 <meta name="apple-mobile-web-app-title" content="Lucky Seven">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#2f45ff">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(fonts/inter.woff2) format("woff2")}
+@font-face{font-family:Unbounded;font-weight:200 900;font-display:swap;src:url(fonts/unbounded.woff2) format("woff2")}
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0d0e17);--seat:light-dark(#f2f2f7,#191a28);--line:light-dark(#e2e2ec,#2b2d42);
 --ink:light-dark(#14152b,#f2f2fb);--mute:light-dark(#6b6d86,#9a9cb8);
@@ -466,6 +466,7 @@ function boot(data){
  if(sv&&sv.totals){start(sv);ev(`Welcome back: round ${sv.round}.`)}
  else if(!store.get("seen",false)){store.set("seen",true);rules(()=>start())}else start();
 }
+try{if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
