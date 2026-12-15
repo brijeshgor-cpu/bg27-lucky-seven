@@ -199,6 +199,10 @@ header{display:flex;align-items:center;gap:6px}
 /* overlays */
 .ov{position:fixed;inset:0;background:rgba(10,11,30,.55);display:none;place-items:center;padding:16px;z-index:50}
 .ov.on{display:grid}
+.ov.low{place-items:end center;background:rgba(10,11,30,.18);padding:10px 10px max(10px,env(safe-area-inset-bottom))}
+.ov.low .box{padding:14px 16px;border-radius:20px;box-shadow:0 -10px 40px rgba(0,0,0,.3)}
+.ov.low h2{margin:0 0 2px}.ov.low .box>p{margin:0 0 8px;font-size:13px}
+.ov.low .opts{gap:6px;margin-top:8px}.ov.low .opt{min-height:46px;padding:6px 12px}
 .box{background:var(--bg);color:var(--ink);border-radius:22px;padding:20px;width:min(480px,100%);max-height:100%;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .box h2{font:800 20px/1.15 Unbounded,sans-serif;margin:0 0 6px}
 .box p{margin:6px 0;color:var(--mute)}
@@ -449,7 +453,7 @@ async function celebrate(p){
  document.body.append(d);try{await sleep(2300);d.classList.add("bye");await sleep(400)}finally{d.remove()}}
 
 /* dialogs */
-function modal(h){$("#box").innerHTML=h;$("#ov").classList.add("on");$("#box").querySelector("button,input")?.focus()}
+function modal(h,cls){$("#box").innerHTML=h;$("#ov").className="ov on"+(cls?" "+cls:"");$("#box").querySelector("button,input")?.focus()}
 function closeModal(){$("#ov").classList.remove("on")}
 const DESC={neg:c=>`Pick a player still in. Their round score goes down by ${c.v}.`,h:()=>"Pick a player still in. Their number cards score half (rounded down)."};
 function choose(p,c,opts,title,desc){
@@ -457,7 +461,7 @@ function choose(p,c,opts,title,desc){
  if(!p.me)return sleep(900).then(()=>botTarget(p,opts,k));
  const r=RUN;
  return new Promise(res=>{
-  modal(`<h2>${title||"You drew "+cname(c)}</h2><p>${desc||(ACT[k]?.d)||DESC[k](c)}</p><div class="opts">${opts.map((q,i)=>`<button class="opt" data-i="${i}" style="--pc:${q.col}"><span class="av">${esc(q.name[0]).toUpperCase()}</span><b>${q.me?"You":esc(q.name)}</b><span class="sub">${pts(q)} pts this round · ${q.total} total<br>${q.nums.length} of 7 numbers · ${Math.round(bustP(q)*100)}% bust risk</span></button>`).join("")}</div>`);
+  modal(`<h2>${title||"You drew "+cname(c)}</h2><p>${desc||(ACT[k]?.d)||DESC[k](c)}</p><div class="opts">${opts.map((q,i)=>`<button class="opt" data-i="${i}" style="--pc:${q.col}"><span class="av">${esc(q.name[0]).toUpperCase()}</span><b>${q.me?"You":esc(q.name)}</b><span class="sub">${pts(q)} pts this round · ${q.total} total<br>${q.nums.length} of 7 numbers · ${Math.round(bustP(q)*100)}% bust risk</span></button>`).join("")}</div>`,"low");
   $("#box").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{closeModal();res(opts[+b.dataset.i])});
  }).then(v=>{if(r!==RUN)throw CANCEL;return v})}
 /* pick a card: groups = [{q, cards}], warn(q,c) marks a card that would bust you */
