@@ -294,8 +294,8 @@ const ACT={
  freeze:{n:"Freeze",c:"#7fd8ff",t:"#0b3550",d:"Pick a player still in (you included). They bank their points now and sit out the rest of the round.",svg:SV('<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/>')},
  three:{n:"Draw Three",c:"#ff7a1a",t:"#fff",d:"Pick a player still in (you included). They must draw three cards in a row, with no chance to bank.",svg:SV('<rect x="2" y="6" width="9" height="13" rx="2" opacity=".5"/><rect x="7.5" y="4.5" width="9" height="13" rx="2" opacity=".75"/><rect x="13" y="3" width="9" height="13" rx="2"/>',1)},
  life:{n:"Lifeline",c:"#ff4f8b",t:"#fff",d:"Keep it. If you draw a duplicate, the duplicate and the Lifeline are thrown away and you carry on. Hold one at most: a spare goes to another player.",svg:SV('<path d="M12 21s-8-5.1-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.9-8 11-8 11z"/>',1)},
- steal:{n:"Steal",c:"#8b5cf6",t:"#fff",d:"Take one card from any other player who hasn't bust: a number, bonus or penalty card. A number you already have busts you, so choose carefully. You can choose not to steal.",svg:SV('<path d="M21 12H8M12 7l-5 5 5 5"/><path d="M3 5v14"/>')},
- swap:{n:"Swap",c:"#14b8a6",t:"#fff",d:"Swap one of your cards for one of another player's cards. A swap that gives someone a number they already have busts them. You can choose not to swap.",svg:SV('<path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/>')},
+ steal:{n:"Steal",c:"#8b5cf6",t:"#fff",d:"Take one card from another player still in the round: a number, bonus or penalty card. A number you already have busts you, so choose carefully. You can choose not to steal.",svg:SV('<path d="M21 12H8M12 7l-5 5 5 5"/><path d="M3 5v14"/>')},
+ swap:{n:"Swap",c:"#14b8a6",t:"#fff",d:"Swap one of your cards for one of the cards of another player still in the round. A swap that gives someone a number they already have busts them. You can choose not to swap.",svg:SV('<path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/>')},
  wipe:{n:"Discard",c:"#e11d48",t:"#fff",d:"Pick another player still in. All their cards are thrown away and they start the round again from 0.",svg:SV('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>')}};
 const cname=c=>c.t==="n"?`a ${c.v}`:c.t==="m"?`+${c.v}`:c.t==="x"?"×2":c.t==="neg"?`−${c.v}`:c.t==="h"?"÷2":ACT[c.k].n;
 
@@ -510,7 +510,7 @@ const done=(p,c)=>{p.acts=p.acts.filter(x=>x!==c)};
 const drop=(q,c)=>{q.nums=q.nums.filter(x=>x!==c);q.mods=q.mods.filter(x=>x!==c)};
 async function play(p,c){
  const k=c.t==="a"?c.k:c.t,a=ACT[k];
- const others=G.ps.filter(q=>q!==p&&q.st!=="bust"&&cardsOf(q).length);
+ const others=active().filter(q=>q!==p&&cardsOf(q).length);
  let opts=k==="wipe"?active().filter(q=>q!==p):k==="steal"||k==="swap"?others:active();
  if(k==="swap"&&!cardsOf(p).length)opts=[];
  if(!opts.length){done(p,c);toDiscard(c);render();ev(`${nm(p)} drew ${cname(c)} but there's nobody to use it on: thrown away.`);await sleep(900);return}
@@ -522,7 +522,7 @@ async function play(p,c){
   await callout(`${nm(p)} hit ${tn} with ${cname(c)}<small>${k==="h"?"number cards now score half":`${c.v} points off this round`}</small>`,"#1d1e36",k==="h"?"#7fd8ff":"#ff6b7a");return}
  if(k==="steal"){
   let ch;const warn=(q,x)=>x.t==="n"&&p.nums.some(y=>y.v===x.v)&&!p.life;
-  if(p.me)ch=await pickCard("You drew Steal","Take one card from another player. Cards marked bust would give you a duplicate.",opts.map(q=>({q,cards:cardsOf(q)})),warn,"Don't steal");
+  if(p.me)ch=await pickCard("You drew Steal","Take one card from a player still in the round. Cards marked bust would give you a duplicate.",opts.map(q=>({q,cards:cardsOf(q)})),warn,"Don't steal");
   else{await sleep(900);ch=botSteal(p,opts)}
   G.thinking=false;done(p,c);toDiscard(c);render();
   if(!ch){ev(`${nm(p)} chose not to steal.`);await sleep(800);return}
@@ -649,6 +649,8 @@ function rulesHTML(){return `
  <h3>When someone picks on you</h3>
  <p>Penalty and action cards let players pick on each other. A banner in the blue strip always says who did what. If you're hit with Draw Three, you must press Draw card three times.</p>
  ${IMG("forced","Draw Three played on you: an orange forced Draw button","Draw Three on you: Bank is switched off until you've drawn all three.")}
+ <h3>Banking keeps you safe</h3>
+ <p>Once you bank (or are frozen), your points are locked in. Nobody can give you penalty cards, steal from you, swap with you or play any action card on you for the rest of the round.</p>
  <h3>Scoring a round</h3>
  <ul><li>Add up your number cards.</li><li>×2 doubles that total; ÷2 halves it (rounded down).</li><li>Add bonus cards and take off penalty cards.</li><li>+15 for a Lucky Seven. A round score never goes below 0.</li></ul>
  <div class="row7">${[{t:"n",v:3},{t:"n",v:6},{t:"n",v:9},{t:"n",v:11},{t:"x"},{t:"m",v:4},{t:"neg",v:2}].map(C).join("")}</div>
@@ -673,7 +675,7 @@ function cardsHTML(){
  <h3>Action cards <span class="pill">12 cards</span></h3>
  <div class="gl">${it({t:"a",k:"freeze"},"Freeze",ACT.freeze.d,"3 cards")}${it({t:"a",k:"three"},"Draw Three",ACT.three.d,"3 cards")}${it({t:"a",k:"life"},"Lifeline",ACT.life.d,"3 cards")}${it({t:"a",k:"steal"},"Steal",ACT.steal.d,"1 card")}${it({t:"a",k:"swap"},"Swap",ACT.swap.d,"1 card")}${it({t:"a",k:"wipe"},"Discard",ACT.wipe.d,"1 card")}</div>
  ${IMG("steal","Choosing a card to steal","Steal: tap the card you want. Cards that would give you a duplicate are marked bust.")}
- <p>Penalty and action cards drawn during a Draw Three are played after the three cards.</p>`}
+ <p>Penalty and action cards only affect players still in the round: banked and frozen players are safe. Penalty and action cards drawn during a Draw Three are played after the three cards.</p>`}
 function openSheet(k){$("#shT").textContent=k==="rules"?"How to play":"Card guide";$("#shB").innerHTML=k==="rules"?rulesHTML():cardsHTML();$("#sheet").classList.add("on");$("#sheet").scrollTop=0;
  if(G&&!G.done)setPaused(true);$("#shX").focus()}
 function closeSheet(){$("#sheet").classList.remove("on");if(!$("#menu").classList.contains("on"))setPaused(false)}

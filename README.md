@@ -25,6 +25,8 @@ Play it by opening `index.html` in a browser. It's a single page with its own fo
 | Swap | 1 | Swap one of your cards for another player's |
 | Discard | 1 | Another player loses all their cards and starts again from 0 |
 
+Penalty and action cards only affect players still in the round: anyone who has banked (or been frozen) is safe.
+
 Scoring: number cards (×2, ÷2) + bonus − penalty + 15 for a Lucky Seven, never below 0.
 The in-game Rules and Card guide (icons at the top of the menu) have screenshots, in `shots/`.
 
