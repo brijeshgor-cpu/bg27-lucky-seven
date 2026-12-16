@@ -32,7 +32,14 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 #app{height:100%;max-width:760px;margin:0 auto;display:grid;grid-template-rows:auto auto auto minmax(0,1fr);gap:8px;
  padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-bottom));overflow:auto}
 header{display:flex;align-items:center;gap:6px}
-.logo{display:flex;align-items:center;gap:8px;margin-right:auto;overflow:hidden}
+.logo{display:flex;align-items:center;gap:8px;margin-right:auto;overflow:hidden;padding:4px 2px 6px 5px;margin-left:-3px}
+.rb{display:flex;align-items:baseline}.rb i{font-style:normal;color:var(--lc);text-shadow:0 .07em 0 #14152b,.04em .07em 0 #14152b;-webkit-text-stroke:.012em #14152b;paint-order:stroke fill}
+.rb .sp{flex:none;width:.28em}.rb.hd i{text-shadow:0 2px 0 #14152b}
+.rb.big i{display:inline-block;text-shadow:0 .08em 0 #14152b,.05em .09em 0 #14152b;-webkit-text-stroke:.02em #14152b}
+.mt .rb{justify-content:center}
+@media (prefers-reduced-motion:no-preference){#menu.on .rb.big i{animation:lbounce .6s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--d) + .15s)}}
+@keyframes lbounce{0%{transform:translateY(.5em) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.l7{flex:none;width:24px;height:32px;border-radius:6px;background:#ffd23f;color:#14152b;display:grid;place-items:center;font:800 17px/1 Unbounded,sans-serif;transform:rotate(-8deg);box-shadow:0 2px 0 #14152b,0 4px 10px rgba(0,0,0,.18)}
 .logo h1{font:800 clamp(18px,3.4vw,24px)/1 Unbounded,sans-serif;margin:0;letter-spacing:-.02em;white-space:nowrap}
 .chip{background:var(--table);color:#fff;font:800 10px/1 Unbounded,sans-serif;padding:5px 6px;border-radius:7px}
 .ib{min-height:40px;min-width:40px;padding:0 10px;border-radius:12px;border:0;background:var(--seat);font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
@@ -248,7 +255,7 @@ header{display:flex;align-items:center;gap:6px}
 <div id="app">
  <header>
   <button class="ib" id="hMenu" aria-label="Main menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="tx">Menu</span></button>
-  <div class="logo"><span class="chip">BG27</span><h1>Lucky Seven</h1></div>
+  <div class="logo"><span class="l7" aria-hidden="true">7</span><h1 class="rb hd" aria-label="Lucky Seven"><i style="--lc:#ff5a5f;--d:0ms">L</i><i style="--lc:#ff8a3d;--d:45ms">u</i><i style="--lc:#ffb020;--d:90ms">c</i><i style="--lc:#8fd14f;--d:135ms">k</i><i style="--lc:#22c3a6;--d:180ms">y</i><b class="sp"> </b><i style="--lc:#3fa7f5;--d:225ms">S</i><i style="--lc:#4f63ff;--d:270ms">e</i><i style="--lc:#9b5cff;--d:315ms">v</i><i style="--lc:#ff5fb4;--d:360ms">e</i><i style="--lc:#ff5a5f;--d:405ms">n</i></h1></div>
   <button class="ib" data-open="rules" aria-label="Rules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6zM12 6v14.5"/></svg><span class="tx">Rules</span></button>
   <button class="ib" data-open="cards" aria-label="Card guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="10" height="14" rx="2" transform="rotate(-10 8 13)"/><rect x="11" y="4" width="10" height="14" rx="2"/></svg><span class="tx">Cards</span></button>
   <button class="ib" data-set aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
@@ -271,7 +278,7 @@ header{display:flex;align-items:center;gap:6px}
   </div>
   <div class="mmain">
    <div class="fan" id="fan"></div>
-   <div class="mt"><span class="chip">BG27</span><h1>Lucky Seven</h1><p>Push your luck. Collect seven different numbers. First to the target wins.</p></div>
+   <div class="mt"><span class="chip">BG27</span><h1 class="rb big" aria-label="Lucky Seven"><i style="--lc:#ff5a5f;--d:0ms">L</i><i style="--lc:#ff8a3d;--d:45ms">u</i><i style="--lc:#ffb020;--d:90ms">c</i><i style="--lc:#8fd14f;--d:135ms">k</i><i style="--lc:#22c3a6;--d:180ms">y</i><b class="sp"> </b><i style="--lc:#3fa7f5;--d:225ms">S</i><i style="--lc:#4f63ff;--d:270ms">e</i><i style="--lc:#9b5cff;--d:315ms">v</i><i style="--lc:#ff5fb4;--d:360ms">e</i><i style="--lc:#ff5a5f;--d:405ms">n</i></h1><p>Push your luck. Collect seven different numbers. First to the target wins.</p></div>
    <div class="mform">
     <label for="mName">Your name</label>
     <input id="mName" type="text" maxlength="12" autocomplete="nickname" placeholder="Enter your name">
